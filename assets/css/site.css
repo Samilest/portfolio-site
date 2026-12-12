@@ -287,6 +287,9 @@ a:hover .roll > span + span { transform: none; }
   font-family: var(--display); font-size: 14px; font-weight: 500; line-height: 1.2; letter-spacing: 0; text-transform: uppercase; transition: background-color 0.3s, color 0.3s; }
 .send:hover { background: var(--red); color: #000; }
 .form-note { grid-column: 1 / -1; text-align: center; font-size: 16px; color: var(--muted); }
+.form-note.form-error { color: #e5484d; }
+.send:disabled { opacity: 0.6; cursor: progress; }
+.contact-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .flower-4 { --flip: scaleY(-1); --r0: -54deg; --r1: 36deg; left: 59.2%; top: -241px; width: 78.9%; z-index: -1; }
 @media (min-width: 810px) and (max-width: 1199.98px) {
   .contact-form { width: 785px; margin-left: auto; margin-right: auto; }
