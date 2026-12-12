@@ -1,0 +1,149 @@
+// Build the static site from content/*.json into HTML files at the repo root.
+// Usage: node tools/build.mjs
+// Home: index.html. Each project: works/<slug>/index.html and
+// works/<slug>/case-study/index.html (from content/works/<slug>.json).
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { site, esc, img, video, button, roll, header, contact, footer, page } from './lib.mjs';
+
+const home = JSON.parse(readFileSync('content/home.json'));
+const works = JSON.parse(readFileSync('content/works.json'));
+const L = site.links;
+
+const EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14a2 2 0 100-4 2 2 0 000 4z"/><path d="M21 12c-1.889 2.991-5.282 6-9 6s-7.111-3.009-9-6c2.299-2.842 4.992-6 9-6s6.701 3.158 9 6z"/></svg>';
+
+// Text that differs per screen size on the live site.
+const per = (o, tag = 'span') => `<${tag} class="only-desktop">${esc(o.desktop)}</${tag}><${tag} class="only-tablet">${esc(o.tablet)}</${tag}><${tag} class="only-phone">${esc(o.phone)}</${tag}>`;
+const letters = (word) => [...word].map((c, i) => `<span class="ch" style="--i:${i}">${esc(c)}</span>`).join('');
+
+export const workCard = (root, w, sizes) => `<article class="work">
+      <div class="work-head"><h3 class="work-title">${esc(w.title)}</h3><p class="work-cat">${esc(w.category)}</p></div>
+      <a class="work-media" href="${root}works/${w.slug}" aria-label="${esc(w.title)}">
+        ${img(root, w.cover, { alt: '', sizes })}
+        <span class="view-pill">${EYE}<span>View project</span></span>
+      </a>
+    </article>`;
+
+function buildHome() {
+  const root = '';
+  const h = home;
+  const ticker = [...h.behance.images, ...h.behance.images].map((id) => `<li>${img(root, id, { sizes: '(max-width: 809px) 380px, 33vw' })}</li>`).join('');
+  const body = `${header(root)}
+<div class="flowers" aria-hidden="true">
+  <div class="flower flower-1">${img(root, site.flowers.one, { sizes: '(max-width: 809px) 113vw, 108vw', eager: true })}</div>
+  <div class="flower flower-2">${img(root, site.flowers.two, { sizes: '(max-width: 809px) 164vw, 76vw', eager: true })}</div>
+</div>
+<main id="main">
+  <section class="hero">
+    <div class="hero-video" aria-hidden="true">${video(root, h.hero.video)}</div>
+    <h1 class="hero-name" aria-label="${esc(h.hero.name.join(' '))}"><span class="line">${letters(h.hero.name[0])}</span><span class="line">${letters(h.hero.name[1])}</span></h1>
+    <p class="hero-role">${esc(h.hero.role)}</p>
+    <p class="body hero-pitch">${esc(h.hero.pitch)}</p>
+    <p class="availability"><span class="dot"></span>${esc(h.hero.availability)}</p>
+    <div class="hero-ctas">${button('#contact', 'Start a Project')}${button(L.resume, 'View Resume', { ext: true })}</div>
+  </section>
+
+  <section class="works" id="works">
+    <div class="works-head">
+      <h2 class="h2">${esc(h.works.title)}</h2>
+      <p class="body works-intro">${esc(h.works.intro)}</p>
+      <span class="plus" aria-hidden="true">+</span>
+    </div>
+    <div class="works-grid">
+    ${works.map((w) => workCard(root, w, '(max-width: 1199px) 100vw, 50vw')).join('\n    ')}
+    </div>
+  </section>
+
+  <section class="behance">
+    <h2 class="h2">${esc(h.behance.title)}</h2>
+    <div class="ticker"><ul class="ticker-track">${ticker}</ul></div>
+    <div class="center">${button(L.behance, 'More Projects', { ext: true })}</div>
+  </section>
+
+  <section class="profile" id="about">
+    <div class="flower flower-3 reveal-flower" aria-hidden="true">${img(root, site.flowers.three, { sizes: '100vw' })}</div>
+    <div class="profile-photo">${img(root, h.profile.photo, { alt: 'Saman Nooraie Photo', sizes: '(max-width: 1199px) 350px, 380px' })}</div>
+    <div class="profile-text">
+      <h2 class="h2">Profile</h2>
+      ${h.profile.paragraphs.map((p) => `<p class="body">${esc(p)}</p>`).join('\n      ')}
+      <div>${button(L.linkedin, 'LinkedIn', { ext: true })}</div>
+    </div>
+  </section>
+
+  <section class="reviews">
+    <h2 class="h2">Client Reviews</h2>
+    <div class="reviews-grid">
+    ${h.reviews.map((r) => `<figure class="review">
+        <a class="review-co" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.company)}</a>
+        <blockquote class="body">${esc(r.text)}</blockquote>
+        <figcaption>${esc(r.by)}</figcaption>
+      </figure>`).join('\n    ')}
+    </div>
+  </section>
+
+  <section class="motion">
+    <div class="motion-gif">${img(root, h.motion.gif, { alt: 'Saman Nooraie Photo' })}</div>
+    <h2 class="h2">${per(h.motion.title)}</h2>
+    <p class="body">${per(h.motion.text)}</p>
+    <div class="center">${button('#contact', 'Contact Me')}</div>
+    <div class="motion-video">${video(root, h.motion.video)}</div>
+  </section>
+
+  <section class="photos">
+    <h2 class="h2">${esc(h.photography.title)}</h2>
+    <p class="body photos-text">${esc(h.photography.text)}</p>
+    <div class="photos-grid">
+      ${h.photography.images.map((id) => img(root, id, { sizes: '(max-width: 809px) 100vw, 50vw' })).join('\n      ')}
+    </div>
+    <div class="center">${button(L.behancePhoto, 'View More', { ext: true })}</div>
+  </section>
+
+  <section class="services">
+    <h2 class="h2">Services</h2>
+    <div class="body services-list">${[h.services.slice(0, 3), h.services.slice(3)].map((col) => `<ul>${col.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>`).join('')}</div>
+  </section>
+
+  <section class="experience">
+    <h2 class="h2">Experience</h2>
+    <ul class="exp-list">${h.experience.map(([a, b, c]) => `<li><span class="body">${esc(a)}</span><span class="small">${esc(b)}</span><span class="small">${esc(c)}</span></li>`).join('')}</ul>
+  </section>
+
+  <section class="resume">
+    <h2 class="h2">My Resume</h2>
+    <p class="body">PDF RESUME <a class="red" href="${esc(L.resume)}" target="_blank" rel="noopener">DOWNLOAD</a></p>
+  </section>
+
+  ${contact(root, h.contactIntro, { flower: true })}
+</main>
+${footer(root)}`;
+  return page({ root, title: site.title, description: site.description, og: site.og, canonical: '/', body, cls: 'home' });
+}
+
+function write(path, html) {
+  const dir = path.split('/').slice(0, -1).join('/');
+  if (dir) mkdirSync(dir, { recursive: true });
+  writeFileSync(path, html);
+  console.log('wrote', path);
+}
+
+write('index.html', buildHome());
+if (existsSync('tools/build-works.mjs')) await import('./build-works.mjs');
+
+// 404 page: GitHub Pages serves it at any depth, so it links from the site root.
+{
+  const root = '/';
+  const body = `${header(root)}
+<main id="main" class="not-found">
+  <h1 class="wp-title">Page not found</h1>
+  <p class="body">The page you are looking for does not exist or has moved.</p>
+  <div>${button('/', 'Back to home')}</div>
+</main>
+${footer(root)}`;
+  write('404.html', page({ root, title: 'Page not found - SAMAN NOORAIE', description: '', og: site.og, canonical: '/404', body, cls: 'nf' }));
+}
+
+// sitemap.xml and robots.txt, same pages as the Framer sitemap.
+{
+  const urls = ['/', ...works.flatMap((w) => [`/works/${w.slug}`, `/works/${w.slug}/case-study`])];
+  write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${site.url}${u.replace(/\(/g, '%28').replace(/\)/g, '%29')}</loc></url>`).join('\n')}\n</urlset>\n`);
+  write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
+}

@@ -1,0 +1,158 @@
+{
+ "slug": "nocturnalist-magazine",
+ "project": {
+  "title": "Nocturnalist Magazine",
+  "label": "Description",
+  "description": "<p>As the founder and designer of Nocturnalist Magazine, I developed the publication’s visual identity around the immersive and experimental atmosphere of dark art and NFT culture. The project included logo design, color palette development, editorial layouts, and certification designs, all created to establish a cohesive and distinctive visual language.\n\nThe visual identity created a cohesive visual atmosphere aligned with the magazine’s dark experimental direction.</p>",
+  "links": [
+   {
+    "label": "Case Study",
+    "href": null
+   },
+   {
+    "label": "Client Link",
+    "href": "https://nocturnalist.carrd.co/"
+   }
+  ],
+  "info": [
+   [
+    "Client",
+    "Nocturnalist Magazine"
+   ],
+   [
+    "Year",
+    "2023"
+   ],
+   [
+    "Category",
+    "Visual Brand Identity"
+   ],
+   [
+    "Credits",
+    "Saman Nooraie / SAMAN NU DESIGN"
+   ]
+  ],
+  "gallery": [
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/OWsLosdEL1awrsMWj5t9Sfl1xnM.jpg?width=1600&height=1600",
+    "x": 20,
+    "y": 650,
+    "w": 1385,
+    "h": 1039,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/aSE1kaWQxubpRRt5l8m05JIrn94.jpg?width=2500&height=1667",
+    "x": 20,
+    "y": 1709,
+    "w": 1385,
+    "h": 1039,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/BAE1jEvuebYJAQEKLw3aSlwksJo.jpg?width=1600&height=1600",
+    "x": 20,
+    "y": 2767,
+    "w": 1385,
+    "h": 1039,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/NfXR3AxX2eYvCqp07c8VbDzC9w.jpg?width=1600&height=1600",
+    "x": 20,
+    "y": 3826,
+    "w": 1385,
+    "h": 1039,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/gjZiV00Isix5thrqPT4ZfCQ3OQY.jpg?width=1200&height=1200",
+    "x": 20,
+    "y": 4885,
+    "w": 1385,
+    "h": 1039,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/bImsWN9J67GakU3o9VNHgIYcKHk.jpg?width=1200&height=1200",
+    "x": 20,
+    "y": 5944,
+    "w": 1385,
+    "h": 1039,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/ggwXTL4y1KHY8vYKpDNJPe3TU.jpg?width=2000&height=2000",
+    "x": 20,
+    "y": 7002,
+    "w": 1385,
+    "h": 1039,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/fVKayOdswkVgZBG6CMleaASyWKw.jpg?width=3740&height=3740",
+    "x": 20,
+    "y": 8061,
+    "w": 1385,
+    "h": 1039,
+    "fit": "contain",
+    "radius": "0px"
+   }
+  ],
+  "prev": "./dastan",
+  "next": null,
+  "width": 1385
+ },
+ "caseStudy": {
+  "title": "Nocturnalist Magazine",
+  "label": "Description",
+  "description": "<p>Here you can see the compact version of case study for Nocturnalist brand.</p>",
+  "links": [
+   {
+    "label": "On Behance",
+    "href": null
+   },
+   {
+    "label": "Client Link",
+    "href": "https://nocturnalist.carrd.co/"
+   }
+  ],
+  "info": [
+   [
+    "Client",
+    "Nocturnalist Magazine"
+   ],
+   [
+    "Year",
+    "2023"
+   ],
+   [
+    "Category",
+    "Visual Brand Identity"
+   ],
+   [
+    "Credits",
+    "Saman Nooraie / SAMAN NU DESIGN"
+   ]
+  ],
+  "gallery": [],
+  "prev": "../dastan",
+  "next": null,
+  "width": 1385
+ }
+}

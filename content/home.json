@@ -1,0 +1,125 @@
+{
+  "hero": {
+    "name": [
+      "SAM",
+      "NOORAIE"
+    ],
+    "role": "Senior Brand & Visual Designer",
+    "pitch": "I help startups launch faster with brand identity, UI, and AI-assisted design workflows.",
+    "availability": "Available for freelance & full-time",
+    "video": "https://videos.pexels.com/video-files/4990317/4990317-hd_1920_1080_30fps.mp4"
+  },
+  "works": {
+    "title": "Selected Works",
+    "intro": "Selected brand and product work, focused on outcomes, not just visuals."
+  },
+  "behance": {
+    "title": "View My Behance",
+    "images": [
+      "sniROE0AKlkpSqwv7Ualo9jU2YM.png",
+      "gHbm9yGJFIW7tR04Z3tDsl6dayw.png",
+      "RTmb5fFrUzxCMBrtzpeV6tB5Gzo.png",
+      "bDHcnGzIdLDQ26w79FAHM3fGG4.png",
+      "wxeNSzBGeQRdbr7Noi4X1TcIAY.jpg",
+      "JkmosTLhWfcfiNK6LHTHlIpc2B4.jpg"
+    ]
+  },
+  "profile": {
+    "photo": "4XOE40octQ5y8sHcqfu05fHaAWI.jpg",
+    "paragraphs": [
+      "I’m a Vancouver-based Senior Brand & Visual Designer with 15+ years of experience creating visual identities, digital experiences, and motion-driven content for startups and businesses across multiple industries.",
+      "My work combines branding, UI/UX, and visual storytelling to build cohesive systems that feel both functional and emotionally engaging. Over the years, I’ve collaborated with clients across Canada, Sweden, Ukraine, Turkey, and the Middle East, helping translate ideas into clear and modern visual experiences.",
+      "Alongside client work, I’m also interested in AI-assisted product development and digital tools that bridge design, usability, and emerging technologies."
+    ]
+  },
+  "reviews": [
+    {
+      "company": "Hypnotic Dirge Records",
+      "url": "https://www.hypnoticdirgerecords.com/",
+      "text": "It has been an absolute honor to get to know him closer and work with him over the years. I can absolutely say that any organization would be doing themselves a favor by working with Saman if they need an artist or graphic designer.",
+      "by": "Nicolas Fernandes-Skog, Founder"
+    },
+    {
+      "company": "Knowingly",
+      "url": "https://knowingly.co/",
+      "text": "Saman has a keen eye for detail and is always open to feedback and new ideas. He is a great listener and brings a whole new dimension to your view based on your needs. His creativity and problem-solving skills are unparalleled, and he consistently deliver high-quality work.",
+      "by": "Mahsa Sorbi, Founder"
+    },
+    {
+      "company": "Xperdi",
+      "url": "https://www.xperdi.com/",
+      "text": "He is dedicated to his profession and brought an abundance of creativity and new ideas. He has great communication, listening and organizational skills which kept us on time and on budget. His patience with us was amazing!",
+      "by": "Mehdi Tarkian, Founder"
+    },
+    {
+      "company": "G&A Robot",
+      "url": "https://www.garobot.com/",
+      "text": "I had the pleasure of working with Saman at G&A ROBOT, where he served as our Brand Designer. Saman consistently demonstrated creativity, strong design sense, and a deep understanding of our brand vision. He worked hard to develop visual materials that elevated our marketing campaigns, from packaging to digital content, always paying attention to detail and maintaining consistency across all touchpoints.",
+      "by": "Jeffery Han, Marketing Manager"
+    }
+  ],
+  "motion": {
+    "gif": "0ctvzpyZ7KTDpo8O3d1ESbZr1M.gif",
+    "title": {
+      "desktop": "AI Advertisement & Motion Graphics",
+      "tablet": "AI  Advertisement &  Motion  Graphics",
+      "phone": "AI  Adv. & Motion Graphics"
+    },
+    "text": {
+      "desktop": "AI-driven ads and motion graphics that make ideas clear, engaging, and fast to produce.",
+      "tablet": "AI videos and motion graphics make ideas engaging and easy to understand. They transform still images into memorable visuals. Ready to bring your story to life?",
+      "phone": "AI videos and motion graphics make ideas engaging and easy to understand. They transform still images into memorable visuals. Ready to bring your story to life?"
+    },
+    "video": "https://framerusercontent.com/assets/8XEI4i7900q59AIJIK1vQ08ls.mp4"
+  },
+  "photography": {
+    "title": "Visual Perspective",
+    "text": "Every designer sees the world differently, this is how I see mine. These photographs aren't a separate pursuit; they're where I train my eye for light, composition, and mood. The same instincts that shape a brand's visual language show up here first.",
+    "images": [
+      "EK4VLMu8f1bTRfhch4qXG1dzpW8.jpg",
+      "xqmMqj4sUOkPtgKxYOHKPKsJpU.jpg",
+      "Ih1r62w5B8httjd133zxwlxgvqs.jpg",
+      "ESDhgUC2AFJ3AtvfqSwbClynDY.jpg"
+    ]
+  },
+  "services": [
+    "Design Consulting",
+    "Web Design & UX/UI (Figma, Framer)",
+    "Brand Identity Systems & Guidelines",
+    "Print Layouts (Adobe CC)",
+    "AI-Assisted Design & Content Production",
+    "Motion Graphics & Video Editing (After Effects, CapCut, Premiere Pro)"
+  ],
+  "experience": [
+    [
+      "OMEGA Construction Corp. (Part-time)",
+      "Construction Company / Present",
+      "Graphic & Visual Brand Designer"
+    ],
+    [
+      "G&A ROBOT (Full-time)",
+      "Smart Vending Company / 2025",
+      "Graphic & Visual Brand Designer"
+    ],
+    [
+      "SAMAN NU DESIGN (Remote)",
+      "2010 - Present",
+      "Graphic & Visual Brand Designer"
+    ],
+    [
+      "Zibaloon (Part-time)",
+      "Marketing Agency / 2013",
+      "Graphic Designer"
+    ],
+    [
+      "Kach (Part-time)",
+      "Advertising Agency / 2008",
+      "Graphic Designer"
+    ]
+  ],
+  "contactIntro": {
+    "desktop": "Have a project or role in mind? I usually reply within 24 hours.",
+    "tablet": "Reach out to me via {email} or the form below for inquiries and start your project. I'm here to assist you!",
+    "phone": "Reach out to me via {email} or the form below for inquiries and start your project. I'm here to assist you!"
+  }
+}

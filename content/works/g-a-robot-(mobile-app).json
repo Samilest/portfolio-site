@@ -1,0 +1,239 @@
+{
+ "slug": "g-a-robot-(mobile-app)",
+ "project": {
+  "title": "G&A ROBOT (Mobile App)",
+  "label": "Description",
+  "description": "<p>G&amp;A ROBOT is a Vancouver, BC–based Canadian company redefining the food service industry through smart robotic vending technology. It makes freshly prepared, affordable meals and beverages accessible anywhere. \n\nThis mobile app was designed in Figma in close collaboration with the development team, as part of a broader digital transformation for the company. The app created a smoother and more accessible ordering experience for customers across multiple locations.\n\nTo read the case study on my design process, please click below.</p>",
+  "links": [
+   {
+    "label": "Case Study",
+    "href": "./g-a-robot-(mobile-app)/case-study"
+   },
+   {
+    "label": "Client Link",
+    "href": "https://www.garobot.com/"
+   }
+  ],
+  "info": [
+   [
+    "Client",
+    "G&A ROBOT (Mobile App)"
+   ],
+   [
+    "Year",
+    "2025"
+   ],
+   [
+    "Category",
+    "UI/UX"
+   ],
+   [
+    "Credits",
+    "Saman Nooraie / SAMAN NU DESIGN"
+   ]
+  ],
+  "gallery": [
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/5Pt9g4LFKDwyklBXpYKs4GUwHs4.png?width=4000&height=3000",
+    "x": 20,
+    "y": 693,
+    "w": 1385,
+    "h": 1039,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/oIutBdYKHrKuzxPmXMFFWoqDqA.png?width=4000&height=3000",
+    "x": 20,
+    "y": 1752,
+    "w": 1385,
+    "h": 1039,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/Cx08o8RJ2jVKLsHaNqbW7mGFg.png?width=1600&height=1000",
+    "x": 20,
+    "y": 2810,
+    "w": 1385,
+    "h": 1039,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/Q4Vutyfytw8rcEQaBDAIuTDYO1M.png?width=1600&height=1000",
+    "x": 20,
+    "y": 3869,
+    "w": 1385,
+    "h": 1039,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/3O4mKrZPhlOLSZuiDZQHqmJiEU.png?width=4000&height=3000",
+    "x": 20,
+    "y": 4928,
+    "w": 1385,
+    "h": 1039,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/OSnN2eutyKLW8WSNwDTG3m0y8ko.png?width=1600&height=1000",
+    "x": 20,
+    "y": 5987,
+    "w": 1385,
+    "h": 1039,
+    "fit": "contain",
+    "radius": "0px"
+   }
+  ],
+  "prev": null,
+  "next": "./g-a-robot",
+  "width": 1385
+ },
+ "caseStudy": {
+  "title": "G&A ROBOT (Mobile App)",
+  "label": "Description",
+  "description": "<p>This mobile app was designed in Figma in close collaboration with the development team, as part of a broader digital transformation for the company.\n\nThe goal was to create a seamless experience for customers to browse and order drinks and snacks, which could then be picked up through vending machines installed at different locations. The app also allows users to contact the company directly and share feedback.\n\nThe design was built on an existing brand identity that I previously developed for the company, ensuring consistency across typography, color system, layout, components, and interaction patterns. The final product was implemented for both iOS and Android platforms.\n\nOne of the key challenges was optimizing the interface for consistent performance across different mobile devices while maintaining visual clarity and usability. In addition, product imagery needed to be highly engaging, which was achieved through a combination of photography direction and AI-assisted visual generation.</p>",
+  "links": [
+   {
+    "label": "On Behance",
+    "href": "https://www.behance.net/gallery/237734061/G-A-ROBOT-Mobile-App"
+   },
+   {
+    "label": "Client Link",
+    "href": "https://www.garobot.com/"
+   }
+  ],
+  "info": [
+   [
+    "Client",
+    "G&A ROBOT (Mobile App)"
+   ],
+   [
+    "Year",
+    "2025"
+   ],
+   [
+    "Category",
+    "UI/UX"
+   ],
+   [
+    "Credits",
+    "Saman Nooraie / SAMAN NU DESIGN"
+   ]
+  ],
+  "gallery": [
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/kkFf5Brdrqm0DkML5xifd18LJ7A.png?width=1600&height=1000",
+    "x": 20,
+    "y": 926,
+    "w": 688,
+    "h": 430,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/B6KfTJWHR0NedOrSHmjc3k0WDOI.png?width=1600&height=1011",
+    "x": 718,
+    "y": 926,
+    "w": 688,
+    "h": 434,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/A0hxWE0U2POfdUDCU6vnR9kMwGw.png?width=1600&height=1009",
+    "x": 20,
+    "y": 1370,
+    "w": 688,
+    "h": 434,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/pOAJC0tuPsUfkujmLuZRZE2Ewo.png?width=1600&height=1000",
+    "x": 718,
+    "y": 1370,
+    "w": 688,
+    "h": 430,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/yF5r27g6lj1Y0LbVxk1b7acjSJg.png?width=1600&height=1000",
+    "x": 20,
+    "y": 1814,
+    "w": 688,
+    "h": 430,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/mQcnK6R7c6O607MfmLOJyqiid0.png?width=1600&height=1000",
+    "x": 718,
+    "y": 1814,
+    "w": 688,
+    "h": 430,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/xFBhCnIIVEGw6alyGExgRAAu5Ic.png?width=1600&height=1000",
+    "x": 20,
+    "y": 2253,
+    "w": 688,
+    "h": 430,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/TCTgtTWSoZQk4rgoraQmQN4Y0.png?width=1600&height=1000",
+    "x": 718,
+    "y": 2253,
+    "w": 688,
+    "h": 430,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/y9dvjVIA2PDuAQhtqBjdEiPnKNI.png?width=1600&height=1000",
+    "x": 20,
+    "y": 2693,
+    "w": 688,
+    "h": 430,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/EUvz39z883HfQToQHB8ailjFqfs.png?width=1600&height=1000",
+    "x": 718,
+    "y": 2693,
+    "w": 688,
+    "h": 430,
+    "fit": "contain",
+    "radius": "0px"
+   }
+  ],
+  "prev": null,
+  "next": "../g-a-robot",
+  "width": 1385
+ }
+}

@@ -1,0 +1,229 @@
+{
+ "slug": "art-droid",
+ "project": {
+  "title": "Art Droid",
+  "label": "Description",
+  "description": "<p>Art-Droid is a mobile app redesign that reimagines the user experience of WikiArt.org, the visual art encyclopedia.\n\nCreated in Figma, the project focused on modernizing the outdated interface and creating a more immersive environment for exploring paintings and artist information. The previous design lacked a clear visual hierarchy and cohesive layout, making navigation feel cluttered and visually tiring.\n\nThe redesign introduced a refreshed visual identity with updated typography, color palette, responsive layouts, and reusable UI components. A dark interface was intentionally chosen to place greater emphasis on the artworks and create a more focused browsing experience.\n\nAlthough the project was not fully implemented due to budget and development constraints, the redesign introduced a more immersive and visually focused direction for the platform.</p>",
+  "links": [
+   {
+    "label": "Case Study",
+    "href": "https://www.behance.net/gallery/106674047/ART-DROID-UXUI"
+   },
+   {
+    "label": "Client Link",
+    "href": "https://www.wikiart.org/"
+   }
+  ],
+  "info": [
+   [
+    "Client",
+    "Art Droid"
+   ],
+   [
+    "Year",
+    "2020"
+   ],
+   [
+    "Category",
+    "UI/UX"
+   ],
+   [
+    "Credits",
+    "Saman Nooraie / SAMAN NU DESIGN"
+   ]
+  ],
+  "gallery": [
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/luQ8vdlyqIVvJ169uVgVIRGOF38.jpg?width=1600&height=1000",
+    "x": 20,
+    "y": 844,
+    "w": 1385,
+    "h": 1039,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "video",
+    "src": "https://framerusercontent.com/assets/OeFFV8gpzZoB0MkHrLH1INSsMK8.mp4",
+    "x": 20,
+    "y": 1903,
+    "w": 1385,
+    "h": 923,
+    "fit": "cover",
+    "radius": "0px"
+   },
+   {
+    "type": "video",
+    "src": "https://framerusercontent.com/assets/spka9ORo8meZENMYu6a9TZVYS9I.mp4",
+    "x": 20,
+    "y": 2846,
+    "w": 1385,
+    "h": 923,
+    "fit": "cover",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/wSCMlHzW76DigTsPmoYJN3oEZs4.jpg?width=1600&height=1000",
+    "x": 20,
+    "y": 3790,
+    "w": 1385,
+    "h": 1039,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/EdupzuhyzKHBw7SI3oLJKZAxv5M.jpg?width=1600&height=1000",
+    "x": 20,
+    "y": 4848,
+    "w": 1385,
+    "h": 1039,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/EEADth4sFb2dUUSb4b7GmtLDhbg.jpg?width=1600&height=1000",
+    "x": 20,
+    "y": 5907,
+    "w": 1385,
+    "h": 1039,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/fEWVB2XkpVOZgqeaAGAsRYKOEk.jpg?width=1600&height=1000",
+    "x": 20,
+    "y": 6966,
+    "w": 1385,
+    "h": 1039,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/qKGUvhE8cPMQujwFY6kB1oZI6xY.jpg?width=1600&height=1000",
+    "x": 20,
+    "y": 8025,
+    "w": 1385,
+    "h": 1039,
+    "fit": "contain",
+    "radius": "0px"
+   }
+  ],
+  "prev": "./canmur",
+  "next": "./melkinvest",
+  "width": 1385
+ },
+ "caseStudy": {
+  "title": "Art Droid",
+  "label": "Description",
+  "description": "<p>Art-Droid is a mobile app that reimagines the user experience of Wikiart.org, the visual art encyclopedia. This self-initiated project focused on rebranding and redesigning the interface for a modern, minimal, and stylish aesthetic. The primary goal was to create an immersive experience that prioritizes and showcases the beauty of the artworks themselves.</p>",
+  "links": [
+   {
+    "label": "On Behance",
+    "href": "https://www.behance.net/gallery/106674047/ART-DROID-UXUI"
+   },
+   {
+    "label": "Client Link",
+    "href": "https://www.behance.net/gallery/106674047/ART-DROID-UXUI"
+   }
+  ],
+  "info": [
+   [
+    "Client",
+    "Art Droid"
+   ],
+   [
+    "Year",
+    "2020"
+   ],
+   [
+    "Category",
+    "UI/UX"
+   ],
+   [
+    "Credits",
+    "Saman Nooraie / SAMAN NU DESIGN"
+   ]
+  ],
+  "gallery": [
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/ORAhFHxlOtJghhUIJSYBovnl6A.jpg?width=1600&height=1000",
+    "x": 20,
+    "y": 645,
+    "w": 688,
+    "h": 430,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/0B1xUG04P2vMuLU4WPMadVbUJU.jpg?width=1600&height=1011",
+    "x": 718,
+    "y": 645,
+    "w": 688,
+    "h": 434,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/PN4fgW4doCXoDsZj7g3MdkOFCo.jpg?width=1600&height=1009",
+    "x": 20,
+    "y": 1089,
+    "w": 688,
+    "h": 434,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/SjtWcAs0Iin1nMWJbbpoaWeYhYw.jpg?width=1600&height=1000",
+    "x": 718,
+    "y": 1089,
+    "w": 688,
+    "h": 430,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/AjdpqpAPBXnNpuxLAewiSGztHYk.jpg?width=1600&height=1000",
+    "x": 20,
+    "y": 1533,
+    "w": 688,
+    "h": 430,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/R0SvBb8tWA0YfFww6ijt3a9lc.jpg?width=1600&height=1000",
+    "x": 718,
+    "y": 1533,
+    "w": 688,
+    "h": 430,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/IuP9C11nras9qZ2IVvxywRYeMI8.jpg?width=1600&height=1000",
+    "x": 20,
+    "y": 1973,
+    "w": 688,
+    "h": 430,
+    "fit": "contain",
+    "radius": "0px"
+   }
+  ],
+  "prev": "../canmur",
+  "next": "../melkinvest",
+  "width": 1385
+ }
+}

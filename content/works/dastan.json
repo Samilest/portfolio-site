@@ -1,0 +1,240 @@
+{
+ "slug": "dastan",
+ "project": {
+  "title": "Dastan",
+  "label": "Description",
+  "description": "<p>Dastan is a company that provides a variety of high quality Persian Traditional Handicrafts for selling and also exporting to other countries. \n\nThe branding system helped present the products with a more refined and internationally approachable identity.\n\nTo read the case study on my design process, please click below.</p>",
+  "links": [
+   {
+    "label": "Case Study",
+    "href": "./dastan/case-study"
+   },
+   {
+    "label": "Client Link",
+    "href": "./dastan"
+   }
+  ],
+  "info": [
+   [
+    "Client",
+    "Dastan"
+   ],
+   [
+    "Year",
+    "2020"
+   ],
+   [
+    "Category",
+    "Visual Brand Identity"
+   ],
+   [
+    "Credits",
+    "Saman Nooraie / SAMAN NU DESIGN"
+   ]
+  ],
+  "gallery": [
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/nKaXNonjOshYuLbUbJBmIfpnKxc.jpg?width=2500&height=1667",
+    "x": 20,
+    "y": 628,
+    "w": 1385,
+    "h": 1039,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "video",
+    "src": "https://framerusercontent.com/assets/390wv7cVI579a3U6ZmikYCUP3w.mp4",
+    "x": 20,
+    "y": 1687,
+    "w": 1385,
+    "h": 923,
+    "fit": "cover",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/dTblmglpKGn1oWDodJ8RVqnPko.jpg?width=1600&height=1000",
+    "x": 20,
+    "y": 2630,
+    "w": 1385,
+    "h": 1039,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/qFvIDmXDuNdyFfRw8c3C6IXZI.jpg?width=1600&height=1073",
+    "x": 20,
+    "y": 3689,
+    "w": 1385,
+    "h": 1039,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/7cvN4dnFimD0jqePSRuFot82Vs.jpg?width=1600&height=1200",
+    "x": 20,
+    "y": 4748,
+    "w": 1385,
+    "h": 1039,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/k2CsNJ0WcuqTAQmFhTGaq9ktI.jpg?width=3000&height=2000",
+    "x": 20,
+    "y": 5806,
+    "w": 1385,
+    "h": 1039,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/FLOH2mm0vYHv6NTYZRutUQqNXk.jpg?width=2000&height=1538",
+    "x": 20,
+    "y": 6865,
+    "w": 1385,
+    "h": 1039,
+    "fit": "contain",
+    "radius": "0px"
+   }
+  ],
+  "prev": "./golgift",
+  "next": "./nocturnalist-magazine",
+  "width": 1385
+ },
+ "caseStudy": {
+  "title": "Dastan",
+  "label": "Description",
+  "description": "<p>This project involved creating the visual identity for a Middle Eastern handicraft brand called \"Dastan\", focused on exporting traditional artisan products to international markets. Since the brand was targeting a global audience, the identity system needed to balance authentic Persian cultural influences with a clean and accessible English-based visual presentation.\n\nThe scope of the project included logo design, color palette development, packaging design for small products, as well as brochure and business card design. The visual direction was heavily inspired by traditional Eastern and Persian motifs, combined with a more modern and minimal design approach to create a timeless and recognizable identity.\n\nTurquoise blue became the core color of the brand, inspired by the historical significance of turquoise stone in Persian culture and its strong presence in traditional architecture, tilework, and decorative arts throughout the region. Following the moodboard and concept development stages, multiple logo directions were explored using this palette, with the final identity selected from three refined concepts presented to the client.\n\nThe packaging system, brochures, and stationery were all designed in alignment with the established brand guidelines, creating a cohesive visual language across every customer touchpoint. The brand launch received very positive customer feedback, and early sales performance exceeded the company’s initial projections by more than 20%.</p>",
+  "links": [],
+  "info": [
+   [
+    "Client",
+    "Dastan"
+   ],
+   [
+    "Year",
+    "2020"
+   ],
+   [
+    "Category",
+    "Visual Brand Identity"
+   ],
+   [
+    "Credits",
+    "Saman Nooraie / SAMAN NU DESIGN"
+   ]
+  ],
+  "gallery": [
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/7L6VlO1bUhkyKUXRpoo9zUwtY2w.jpg?width=1920&height=1200",
+    "x": 20,
+    "y": 1081,
+    "w": 688,
+    "h": 430,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/wqJ2sPmzIxM9E5bB6mtEGFQjbbk.jpg?width=1920&height=1200",
+    "x": 718,
+    "y": 1081,
+    "w": 688,
+    "h": 430,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/GQxEBJCeU5njCDcnir9oFMwges.jpg?width=1920&height=1200",
+    "x": 20,
+    "y": 1521,
+    "w": 688,
+    "h": 430,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/IJp8uFPoYoSnjSn7cNe1LnqaWA.jpg?width=1920&height=1200",
+    "x": 718,
+    "y": 1521,
+    "w": 688,
+    "h": 430,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/pPQrrpGOi73dMKfoGG1K45ipY8.jpg?width=1600&height=1068",
+    "x": 20,
+    "y": 1960,
+    "w": 688,
+    "h": 459,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/CggAY4VkJORtsxzbAvPJVqOynpc.jpg?width=1920&height=1200",
+    "x": 718,
+    "y": 1960,
+    "w": 688,
+    "h": 430,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/99vVa8fhHPRJ6V7toCyHNQ07kE0.jpg?width=1920&height=1200",
+    "x": 20,
+    "y": 2429,
+    "w": 688,
+    "h": 430,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/BpFuBzyqHsr0h4UsRHM0Pn2Wko.jpg?width=1920&height=1200",
+    "x": 718,
+    "y": 2429,
+    "w": 688,
+    "h": 430,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/MOmQBk3S8TIqxopDM0mTvXW7A.jpg?width=1920&height=1200",
+    "x": 20,
+    "y": 2869,
+    "w": 688,
+    "h": 430,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/GDpksgY2cR8V9fnorciqRtg.jpg?width=1920&height=1200",
+    "x": 718,
+    "y": 2869,
+    "w": 688,
+    "h": 430,
+    "fit": "contain",
+    "radius": "0px"
+   }
+  ],
+  "prev": "../golgift",
+  "next": "../nocturnalist-magazine",
+  "width": 1385
+ }
+}

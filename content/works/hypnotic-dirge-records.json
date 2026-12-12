@@ -1,0 +1,118 @@
+{
+ "slug": "hypnotic-dirge-records",
+ "project": {
+  "title": "Hypnotic Dirge Records",
+  "label": "Description",
+  "description": "<p>This motion identity was created for Hypnotic Dirge Records, an independent record label and web shop based in Saskatchewan, Canada. Designed as an opening sequence for the label’s video content, the animation was inspired by the dark and atmospheric visual identity associated with the brand and its music.\n\nThe concept was built around the label’s signature raven symbol, transforming it into a cinematic animated piece that felt immersive, dynamic, and emotionally aligned with the overall tone of the label. \n\nThe animation extended the label’s atmosphere into a more immersive digital experience.</p>",
+  "links": [
+   {
+    "label": "Case Study",
+    "href": null
+   },
+   {
+    "label": "Client Link",
+    "href": "https://www.hypnoticdirgerecords.com/"
+   }
+  ],
+  "info": [
+   [
+    "Client",
+    "Hypnotic Dirge Records"
+   ],
+   [
+    "Year",
+    "2020"
+   ],
+   [
+    "Category",
+    "Motion Identity"
+   ],
+   [
+    "Credits",
+    "Saman Nooraie / SAMAN NU DESIGN"
+   ]
+  ],
+  "gallery": [
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/dDZBdFQT0tq2RCoSjKjhauJzM.jpg?width=1200&height=500",
+    "x": 20,
+    "y": 715,
+    "w": 1385,
+    "h": 1039,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "video",
+    "src": "https://framerusercontent.com/assets/guN65LLMqDo1CloF4qMunK3hYeE.mp4",
+    "x": 20,
+    "y": 1773,
+    "w": 1385,
+    "h": 923,
+    "fit": "cover",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/fJuYP77PzEASy8JETJyO3iuVcw.jpg?width=1200&height=500",
+    "x": 20,
+    "y": 2717,
+    "w": 1385,
+    "h": 1039,
+    "fit": "contain",
+    "radius": "0px"
+   },
+   {
+    "type": "image",
+    "src": "https://framerusercontent.com/images/zRNgJRjunXV3BHEvLvRSv36qms.jpg?width=1200&height=500",
+    "x": 20,
+    "y": 3775,
+    "w": 1385,
+    "h": 1039,
+    "fit": "contain",
+    "radius": "0px"
+   }
+  ],
+  "prev": "./knowingly",
+  "next": "./golgift",
+  "width": 1385
+ },
+ "caseStudy": {
+  "title": "Hypnotic Dirge Records",
+  "label": "Description",
+  "description": "<p>Hypnotic Dirge Records is an independent record label and web-shop based in Saskatchewa, Canada. I crafted a motion identity for Hypnotic Dirge Records, which serves as a powerful opening for their video content. Drawing from the dark and atmospheric aesthetics the label embraces, I enacted their own signature symbol—the raven—into an animated piece that was both dynamic and evocative. Indeed, the animation holds complete true to the label.</p>",
+  "links": [
+   {
+    "label": "On Behance",
+    "href": "https://www.behance.net/gallery/36320099/HYPNOTIC-DIRGE-RECORDS-Motion-Identity"
+   },
+   {
+    "label": "Client Link",
+    "href": "https://www.hypnoticdirgerecords.com/"
+   }
+  ],
+  "info": [
+   [
+    "Client",
+    "Hypnotic Dirge Records"
+   ],
+   [
+    "Year",
+    "2020"
+   ],
+   [
+    "Category",
+    "Motion Identity"
+   ],
+   [
+    "Credits",
+    "Saman Nooraie / SAMAN NU DESIGN"
+   ]
+  ],
+  "gallery": [],
+  "prev": "../knowingly",
+  "next": "../golgift",
+  "width": 1385
+ }
+}
