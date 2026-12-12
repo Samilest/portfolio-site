@@ -9,7 +9,7 @@ import { launch, connect } from './cdp.mjs';
 
 const [out, ...names] = process.argv.slice(2);
 const uri = (p) => 'data:image/jpeg;base64,' + readFileSync(p).toString('base64');
-const rows = names.map((n) => `<div class="row"><figure><figcaption>Framer (live) · ${n}</figcaption><img src="${uri(`raw/live/shots/${n}.jpg`)}"></figure><figure><figcaption>New static site · ${n}</figcaption><img src="${uri(`raw/local/shots/${n}.jpg`)}"></figure></div>`).join('');
+const rows = names.map((n) => `<div class="row"><figure><figcaption>${process.env.LEFT_LABEL || "Framer (live)"} · ${n}</figcaption><img src="${uri(`raw/live/shots/${n}.jpg`)}"></figure><figure><figcaption>${process.env.RIGHT_LABEL || "New static site"} · ${n}</figcaption><img src="${uri(`${process.env.LOCAL_SHOTS || "raw/local/shots"}/${n}.jpg`)}"></figure></div>`).join('');
 const html = `<!doctype html><meta charset=utf-8><style>body{margin:0;background:#444;font:600 20px system-ui;color:#fff}.row{display:flex;gap:16px;padding:16px}figure{margin:0;flex:1}figcaption{padding:0 0 8px}img{width:100%;display:block}</style>${rows}`;
 const tmp = resolve('raw/side-by-side.html');
 writeFileSync(tmp, html);

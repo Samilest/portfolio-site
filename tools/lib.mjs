@@ -29,8 +29,8 @@ export function video(root, src, { cls = '', poster = '' } = {}) {
 
 // The site's button: a 2px border made of a conic gradient whose red arc sits
 // at the top and swings to the bottom on hover, while the face turns red.
-export const button = (href, label, { ext = false } = {}) =>
-  `<a class="btn" href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ''}><span class="btn-face"><span>${esc(label)}</span></span></a>`;
+export const button = (href, label, { ext = false, quiet = false } = {}) =>
+  `<a class="btn${quiet ? ' btn-quiet' : ''}" href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ''}><span class="btn-face"><span>${esc(label)}</span></span></a>`;
 
 // Text that rolls up to a second copy on hover (nav links and small buttons).
 export const roll = (label) => `<span class="roll"><span>${esc(label)}</span><span aria-hidden="true">${esc(label)}</span></span>`;

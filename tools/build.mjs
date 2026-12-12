@@ -15,12 +15,18 @@ const EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 const per = (o, tag = 'span') => `<${tag} class="only-desktop">${esc(o.desktop)}</${tag}><${tag} class="only-tablet">${esc(o.tablet)}</${tag}><${tag} class="only-phone">${esc(o.phone)}</${tag}>`;
 const letters = (word) => [...word].map((c, i) => `<span class="ch" style="--i:${i}">${esc(c)}</span>`).join('');
 
+const workData = (slug) => JSON.parse(readFileSync(`content/works/${slug}.json`));
+const yearOf = (j) => (j.project.info.find(([k]) => k === 'Year') || [])[1] || '';
+const decode = (s) => s.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+const firstSentence = (html) => { const t = decode(html).trim().split(/\n\s*\n/)[0].replace(/\s+/g, ' '); const m = t.match(/^.+?[.!?](\s|$)/); return (m ? m[0] : t).trim(); };
+
 export const workCard = (root, w, sizes) => `<article class="work">
-      <div class="work-head"><h3 class="work-title">${esc(w.title)}</h3><p class="work-cat">${esc(w.category)}</p></div>
+      <div class="work-head"><h3 class="work-title">${esc(w.title)}</h3><p class="work-cat">${esc(w.category)} · ${esc(yearOf(workData(w.slug)))}</p></div>
       <a class="work-media" href="${root}works/${w.slug}" aria-label="${esc(w.title)}">
         ${img(root, w.cover, { alt: '', sizes })}
         <span class="view-pill">${EYE}<span>View project</span></span>
       </a>
+      <p class="work-line">${esc(firstSentence(workData(w.slug).project.description))}</p>
     </article>`;
 
 function buildHome() {
@@ -37,9 +43,9 @@ function buildHome() {
     <div class="hero-video" aria-hidden="true">${video(root, h.hero.video)}</div>
     <h1 class="hero-name" aria-label="${esc(h.hero.name.join(' '))}"><span class="line">${letters(h.hero.name[0])}</span><span class="line">${letters(h.hero.name[1])}</span></h1>
     <p class="hero-role">${esc(h.hero.role)}</p>
-    <p class="body hero-pitch">${esc(h.hero.pitch)}</p>
+    <p class="hero-pitch">${esc(h.hero.pitch)}</p>
     <p class="availability"><span class="dot"></span>${esc(h.hero.availability)}</p>
-    <div class="hero-ctas">${button('#contact', 'Start a Project')}${button(L.resume, 'View Resume', { ext: true })}</div>
+    <div class="hero-ctas">${button('#contact', 'Start a Project')}${button(L.resume, 'View Resume', { ext: true, quiet: true })}</div>
   </section>
 
   <section class="works" id="works">
@@ -49,7 +55,11 @@ function buildHome() {
       <span class="plus" aria-hidden="true">+</span>
     </div>
     <div class="works-grid">
-    ${works.map((w) => workCard(root, w, '(max-width: 1199px) 100vw, 50vw')).join('\n    ')}
+    ${works.filter((w) => w.featured).map((w) => workCard(root, w, '(max-width: 1199px) 100vw, 50vw')).join('\n    ')}
+    </div>
+    <div class="more-work">
+      <h3 class="more-work-title">More work</h3>
+      <ul>${works.filter((w) => !w.featured).map((w) => `<li><a href="${root}works/${w.slug}"><span class="mw-title">${esc(w.title)}</span><span class="mw-cat">${esc(w.category)}</span><span class="mw-year">${esc(yearOf(workData(w.slug)))}</span></a></li>`).join('')}</ul>
     </div>
   </section>
 
@@ -57,16 +67,6 @@ function buildHome() {
     <h2 class="h2">${esc(h.behance.title)}</h2>
     <div class="ticker"><ul class="ticker-track">${ticker}</ul></div>
     <div class="center">${button(L.behance, 'More Projects', { ext: true })}</div>
-  </section>
-
-  <section class="profile" id="about">
-    <div class="flower flower-3 reveal-flower" aria-hidden="true">${img(root, site.flowers.three, { sizes: '100vw' })}</div>
-    <div class="profile-photo">${img(root, h.profile.photo, { alt: 'Saman Nooraie Photo', sizes: '(max-width: 1199px) 350px, 380px' })}</div>
-    <div class="profile-text">
-      <h2 class="h2">Profile</h2>
-      ${h.profile.paragraphs.map((p) => `<p class="body">${esc(p)}</p>`).join('\n      ')}
-      <div>${button(L.linkedin, 'LinkedIn', { ext: true })}</div>
-    </div>
   </section>
 
   <section class="reviews">
@@ -80,21 +80,14 @@ function buildHome() {
     </div>
   </section>
 
-  <section class="motion">
-    <div class="motion-gif">${img(root, h.motion.gif, { alt: 'Saman Nooraie Photo' })}</div>
-    <h2 class="h2">${per(h.motion.title)}</h2>
-    <p class="body">${per(h.motion.text)}</p>
-    <div class="center">${button('#contact', 'Contact Me')}</div>
-    <div class="motion-video">${video(root, h.motion.video)}</div>
-  </section>
-
-  <section class="photos">
-    <h2 class="h2">${esc(h.photography.title)}</h2>
-    <p class="body photos-text">${esc(h.photography.text)}</p>
-    <div class="photos-grid">
-      ${h.photography.images.map((id) => img(root, id, { sizes: '(max-width: 809px) 100vw, 50vw' })).join('\n      ')}
+  <section class="profile" id="about">
+    <div class="flower flower-3 reveal-flower" aria-hidden="true">${img(root, site.flowers.three, { sizes: '100vw' })}</div>
+    <div class="profile-photo">${img(root, h.profile.photo, { alt: 'Saman Nooraie Photo', sizes: '(max-width: 1199px) 350px, 380px' })}</div>
+    <div class="profile-text">
+      <h2 class="h2">Profile</h2>
+      ${h.profile.paragraphs.map((p) => `<p class="body">${esc(p)}</p>`).join('\n      ')}
+      <div class="profile-ctas">${button(L.linkedin, 'LinkedIn', { ext: true })}${button(L.resume, 'Download Resume', { ext: true, quiet: true })}</div>
     </div>
-    <div class="center">${button(L.behancePhoto, 'View More', { ext: true })}</div>
   </section>
 
   <section class="services">
@@ -107,15 +100,45 @@ function buildHome() {
     <ul class="exp-list">${h.experience.map(([a, b, c]) => `<li><span class="body">${esc(a)}</span><span class="small">${esc(b)}</span><span class="small">${esc(c)}</span></li>`).join('')}</ul>
   </section>
 
-  <section class="resume">
-    <h2 class="h2">My Resume</h2>
-    <p class="body">PDF RESUME <a class="red" href="${esc(L.resume)}" target="_blank" rel="noopener">DOWNLOAD</a></p>
+  <section class="beyond">
+    <h2 class="h2">Beyond Branding</h2>
+    <div class="beyond-grid">
+      <a class="beyond-card" href="${root}more/#motion">${video(root, h.motion.loop, { cls: 'beyond-media' })}<span class="beyond-title">AI Advertisement &amp; Motion Graphics</span><span class="beyond-go">Watch →</span></a>
+      <a class="beyond-card" href="${root}more/#photography">${img(root, h.photography.images[0], { sizes: '(max-width: 809px) 100vw, 50vw', cls: 'beyond-media' })}<span class="beyond-title">${esc(h.photography.title)}</span><span class="beyond-go">See photos →</span></a>
+    </div>
   </section>
 
-  ${contact(root, h.contactIntro, { flower: true })}
+  ${contact(root, h.contactIntro)}
 </main>
 ${footer(root)}`;
   return page({ root, title: site.title, description: site.description, og: site.og, canonical: '/', body, cls: 'home' });
+}
+
+function buildMore() {
+  const root = '../';
+  const h = home;
+  const body = `${header(root)}
+<main id="main" class="more-page">
+  <section class="motion" id="motion">
+    <div class="motion-gif">${video(root, h.motion.loop)}</div>
+    <h2 class="h2">${per(h.motion.title)}</h2>
+    <p class="body">${per(h.motion.text)}</p>
+    <div class="center">${button('#contact', 'Contact Me')}</div>
+    <div class="motion-video">${video(root, h.motion.video)}</div>
+  </section>
+
+  <section class="photos" id="photography">
+    <h2 class="h2">${esc(h.photography.title)}</h2>
+    <p class="body photos-text">${esc(h.photography.text)}</p>
+    <div class="photos-grid">
+      ${h.photography.images.map((id) => img(root, id, { sizes: '(max-width: 809px) 100vw, 50vw' })).join('\n      ')}
+    </div>
+    <div class="center">${button(L.behancePhoto, 'View More', { ext: true })}</div>
+  </section>
+  ${contact(root, h.contactIntro)}
+</main>
+${footer(root)}`;
+  return page({ root, title: 'Motion & Photography - SAMAN NOORAIE', description: h.motion.text.desktop, og: site.og, canonical: '/more/', body, cls: 'more' });
 }
 
 function write(path, html) {
@@ -126,6 +149,7 @@ function write(path, html) {
 }
 
 write('index.html', buildHome());
+write('more/index.html', buildMore());
 if (existsSync('tools/build-works.mjs')) await import('./build-works.mjs');
 
 // 404 page: GitHub Pages serves it at any depth, so it links from the site root.
@@ -143,7 +167,7 @@ ${footer(root)}`;
 
 // sitemap.xml and robots.txt, same pages as the Framer sitemap.
 {
-  const urls = ['/', ...works.flatMap((w) => [`/works/${w.slug}`, `/works/${w.slug}/case-study`])];
+  const urls = ['/', '/more/', ...works.map((w) => `/works/${w.slug}`)];
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${site.url}${u.replace(/\(/g, '%28').replace(/\)/g, '%29')}</loc></url>`).join('\n')}\n</urlset>\n`);
   write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /v2/\n\nSitemap: ${site.url}/sitemap.xml\n`);
 }

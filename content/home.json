@@ -70,7 +70,8 @@
       "tablet": "AI videos and motion graphics make ideas engaging and easy to understand. They transform still images into memorable visuals. Ready to bring your story to life?",
       "phone": "AI videos and motion graphics make ideas engaging and easy to understand. They transform still images into memorable visuals. Ready to bring your story to life?"
     },
-    "video": "https://framerusercontent.com/assets/8XEI4i7900q59AIJIK1vQ08ls.mp4"
+    "video": "https://framerusercontent.com/assets/8XEI4i7900q59AIJIK1vQ08ls.mp4",
+    "loop": "motion-loop"
   },
   "photography": {
     "title": "Visual Perspective",
@@ -118,8 +119,8 @@
     ]
   ],
   "contactIntro": {
-    "desktop": "Have a project or role in mind? I usually reply within 24 hours.",
-    "tablet": "Reach out to me via {email} or the form below for inquiries and start your project. I'm here to assist you!",
-    "phone": "Reach out to me via {email} or the form below for inquiries and start your project. I'm here to assist you!"
+    "desktop": "Have a project or role in mind? I usually reply within 24 hours. Based in Vancouver, Pacific time.",
+    "tablet": "Reach out to me via {email} or the form below for inquiries and start your project. I'm here to assist you! Based in Vancouver, Pacific time.",
+    "phone": "Reach out to me via {email} or the form below for inquiries and start your project. I'm here to assist you! Based in Vancouver, Pacific time."
   }
 }
