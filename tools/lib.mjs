@@ -58,12 +58,12 @@ export function contact(root, intro, { flower = false } = {}) {
   <p class="body contact-intro">
     <span class="only-desktop">${t(intro.desktop)}</span><span class="only-tablet">${t(intro.tablet)}</span><span class="only-phone">${t(intro.phone)}</span>
   </p>
-  <form class="contact-form" action="https://formsubmit.co/${esc(site.email)}" method="POST" data-ajax="https://formsubmit.co/ajax/${esc(site.email)}">
-    <input type="hidden" name="_subject" value="New message from samannooraie.com">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_captcha" value="false">
-    <input type="hidden" name="_next" value="${esc(site.url)}/?sent=1#contact">
-    <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <form class="contact-form" action="https://api.web3forms.com/submit" method="POST" data-ajax="https://api.web3forms.com/submit" data-email="${esc(site.email)}">
+    <input type="hidden" name="access_key" value="${esc(site.form.accessKey)}">
+    <input type="hidden" name="from_name" value="${esc(site.form.fromName)}">
+    <input type="hidden" name="subject" value="New message from samannooraie.com">
+    <input type="hidden" name="redirect" value="${esc(site.url)}/?sent=1#contact">
+    <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
     <label class="field"><span>Name</span><input name="name" type="text" placeholder="Enter your name" autocomplete="name" required></label>
     <label class="field"><span>Email</span><input name="email" type="email" placeholder="Enter your email" autocomplete="email" required></label>
     <label class="field field-wide"><span>Message</span><textarea name="message" placeholder="Enter your message" required></textarea></label>

@@ -22,5 +22,10 @@
     "behancePhoto": "https://www.behance.net/samanno",
     "linkedin": "https://www.linkedin.com/in/saman-n/",
     "instagram": "https://www.instagram.com/s4m4nno/"
+  },
+  "form": {
+    "service": "web3forms",
+    "accessKey": "7853550a-6578-495e-a763-a8a95c73ab94",
+    "fromName": "Saman Nooraie Website"
   }
 }

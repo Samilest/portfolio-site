@@ -9,8 +9,8 @@
     grow.forEach((el) => io.observe(el));
   } else grow.forEach((el) => el.classList.add('in'));
 
-  // 2. Contact form: sent to the inbox through FormSubmit (no page change).
-  //    Without JavaScript the form still posts normally and FormSubmit returns here.
+  // 2. Contact form: sent to the inbox through Web3Forms (no page change).
+  //    Without JavaScript the form still posts normally and Web3Forms returns here.
   const say = (form, text, ok) => {
     let note = form.querySelector('.form-note');
     if (!note) { note = document.createElement('p'); note.className = 'form-note'; note.setAttribute('role', 'status'); form.append(note); }
@@ -22,13 +22,15 @@
       const btn = form.querySelector('.send');
       btn.disabled = true; say(form, 'Sending…', true);
       try {
-        const res = await fetch(form.dataset.ajax, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+        const data = new FormData(form);
+        data.set('subject', `New message from ${data.get('name')} - samannooraie.com`);
+        const res = await fetch(form.dataset.ajax, { method: 'POST', headers: { Accept: 'application/json' }, body: data });
         const out = await res.json().catch(() => ({}));
-        if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || res.status);
+        if (!res.ok || out.success !== true) throw new Error(out.message || res.status);
         form.reset();
         say(form, 'Thank you! Your message has been sent. I usually reply within 24 hours.', true);
       } catch {
-        say(form, 'Sorry, the message could not be sent. Please e-mail me instead: ' + form.action.split('/').pop(), false);
+        say(form, 'Sorry, the message could not be sent. Please e-mail me instead: ' + form.dataset.email, false);
       } finally { btn.disabled = false; }
     });
   });
