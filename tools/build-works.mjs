@@ -25,9 +25,14 @@ const smallBtn = (label, href) => href
   ? `<a class="chip" href="${esc(href)}"${/^https?:/.test(href) ? ' target="_blank" rel="noopener"' : ''}>${roll(label)}</a>`
   : `<span class="chip chip-off">${esc(label)}</span>`;
 
-function media(root, g, sizes) {
+function media(root, g, sizes, narrow = true) {
   if (g.type === 'video') return `<div class="media media-video" style="aspect-ratio:${g.w} / ${g.h}">${video(root, g.src)}</div>`;
-  return `<div class="media" style="aspect-ratio:${g.w} / ${g.h}">${img(root, idOf(g.src), { sizes })}</div>`;
+  // The picture's own shape, so no empty bands: every gap is the grid gap.
+  // Pictures taller than 4:3 are narrowed and centred so they are no taller than a 4:3 frame.
+  const m = manifest.images[idOf(g.src)];
+  const r = m && m.w ? m.w / m.h : g.w / g.h;
+  const width = narrow && r < 4 / 3 ? `;width:${(r * 75).toFixed(2)}%` : '';
+  return `<div class="media" style="aspect-ratio:${m && m.w ? `${m.w} / ${m.h}` : `${g.w} / ${g.h}`}${width}">${img(root, idOf(g.src), { sizes })}</div>`;
 }
 
 // One page per project: the overview, its gallery, then the case study on the
@@ -61,7 +66,7 @@ function render(w, data, index) {
     <h2 class="h2" id="cs-h">Case Study</h2>
     <div class="body wp-case-text">${cs.description}</div>
     ${cs.links.filter((l) => l.href && !/case study/i.test(l.label) && local(l.href, root).replace(/\/$/, '') !== self).length ? `<div class="wp-links">${cs.links.filter((l) => l.href && !/case study/i.test(l.label) && local(l.href, root).replace(/\/$/, '') !== self).map((l) => smallBtn(l.label, local(l.href, root))).join('')}</div>` : ''}
-    ${cs.gallery.length ? `<div class="gallery gallery-2">${cs.gallery.map((g) => media(root, g, '(max-width: 809px) 50vw, 50vw')).join('\n      ')}</div>` : ''}
+    ${cs.gallery.length ? `<div class="gallery gallery-2">${cs.gallery.map((g) => media(root, g, '(max-width: 809px) 50vw, 50vw', false)).join('\n      ')}</div>` : ''}
   </section>` : ''}
   <nav class="wp-pager" aria-label="More projects">
     ${prev ? `<a class="wp-prev" href="${root}works/${prev.slug}"><span class="wp-pager-title">${esc(prev.title)}</span><span class="wp-pager-label">Previous project</span></a>` : '<span></span>'}

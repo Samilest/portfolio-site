@@ -476,3 +476,11 @@ body, .body, .small, .work-cat, .review figcaption, .chip { letter-spacing: -0.0
   .hero { padding-top: 96px; }
   .hero-name { font-size: 190px; }
 }
+
+/* Galleries: each picture keeps its own shape, so every gap is the same. */
+.gallery { gap: 20px; }
+.gallery .media { justify-self: center; width: 100%; }
+.media img { object-fit: cover; }
+.gallery-2 { display: block; columns: 2; column-gap: 20px; }
+.gallery-2 .media { break-inside: avoid; margin: 0 auto 20px; }
+@media (max-width: 809.98px) { .gallery { gap: 12px; } .gallery-2 { column-gap: 12px; } .gallery-2 .media { margin-bottom: 12px; } }
