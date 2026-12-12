@@ -145,5 +145,5 @@ ${footer(root)}`;
 {
   const urls = ['/', ...works.flatMap((w) => [`/works/${w.slug}`, `/works/${w.slug}/case-study`])];
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${site.url}${u.replace(/\(/g, '%28').replace(/\)/g, '%29')}</loc></url>`).join('\n')}\n</urlset>\n`);
-  write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
+  write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /v2/\n\nSitemap: ${site.url}/sitemap.xml\n`);
 }

@@ -1,0 +1,44 @@
+{
+  "canmur": [
+    "#0C0C0C",
+    "#2B3334",
+    "#C2C5C4",
+    "#AB7D1A",
+    "#DAB33A"
+  ],
+  "g-a-robot": [
+    "#A4A4A4",
+    "#CBCBCB",
+    "#0EE3ED",
+    "#0BA2AD",
+    "#5BE3EB"
+  ],
+  "g-a-robot-(mobile-app)": [
+    "#545253",
+    "#FCFCFC",
+    "#10D1E2",
+    "#65DBE3",
+    "#54ABB5"
+  ],
+  "art-droid": [
+    "#242424",
+    "#D4D4D4",
+    "#432C2B",
+    "#838B5B",
+    "#5C6344"
+  ],
+  "melkinvest": [
+    "#5B626C",
+    "#ADB1B5",
+    "#D4D4D4",
+    "#FCFCFC",
+    "#536AAA"
+  ],
+  "knowingly": [
+    "#040504",
+    "#2B2B2C",
+    "#4C4D51",
+    "#72767A",
+    "#9DA1A4"
+  ]
+}
