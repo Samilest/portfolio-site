@@ -64,7 +64,8 @@ function buildHome() {
     </div>
     <div class="more-work">
       <h3 class="more-work-title">More work</h3>
-      <ul>${works.filter((w) => !w.featured).map((w) => `<li><a href="${root}works/${w.slug}"><span class="mw-title">${esc(w.title)}</span><span class="mw-cat">${esc(w.category)}</span><span class="mw-year">${esc(yearOf(workData(w.slug)))}</span></a></li>`).join('')}<li><a href="${L.behance}" target="_blank" rel="noopener"><span class="mw-title">More on Behance</span><span class="mw-cat">Archive</span><span class="mw-year">↗</span></a></li></ul>
+      <ul>${works.filter((w) => !w.featured).map((w, i) => `<li><a href="${root}works/${w.slug}" data-preview="${i}"><span class="mw-title">${esc(w.title)}</span><span class="mw-cat">${esc(w.category)}</span><span class="mw-year">${esc(yearOf(workData(w.slug)))}</span><span class="mw-arrow" aria-hidden="true">→</span></a></li>`).join('')}<li><a href="${L.behance}" target="_blank" rel="noopener"><span class="mw-title">More on Behance</span><span class="mw-cat">Archive</span><span class="mw-year"></span><span class="mw-arrow" aria-hidden="true">↗</span></a></li></ul>
+      <div class="mw-preview" aria-hidden="true">${works.filter((w) => !w.featured).map((w, i) => img(root, w.cover, { sizes: '320px', cls: 'mw-pic', style: `--i:${i}` }).replace('<img ', `<img data-preview="${i}" `)).join('')}</div>
     </div>
   </section>
 

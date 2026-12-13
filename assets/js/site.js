@@ -1,4 +1,4 @@
-// The only script on the site: four small behaviours.
+// The only script on the site: six small behaviours.
 (() => {
   // 1. Flowers that grow in when they scroll into view.
   const grow = document.querySelectorAll('.reveal-flower');
@@ -89,5 +89,57 @@
       else if (e.key === 'ArrowLeft') show(at - 1);
       else if (e.key === 'ArrowRight') show(at + 1);
     });
+  }
+
+  // 5. Content below the first screen rises in once as it scrolls into view.
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!still && 'IntersectionObserver' in window) {
+    const groups = ['.clients-list li', '.works-head > *', '.works-grid .work', '.more-work-title', '.reviews .h2', '.review', '.profile-photo', '.profile-text > *', '.services .h2', '.services-list li', '.experience .h2', '.exp-list li', '.beyond .h2', '.beyond-card', '.contact-side > *', '.contact-form', '.wp-intro > *', '.wp-case .h2', '.wp-case-text', '.wp-next-band'];
+    const io3 = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io3.unobserve(e.target); }
+    }, { rootMargin: '0px 0px -8% 0px' });
+    for (const sel of groups) {
+      document.querySelectorAll(sel).forEach((el, i) => {
+        if (el.getBoundingClientRect().top < innerHeight) return; // already on screen: leave it be
+        el.classList.add('rise');
+        el.style.setProperty('--d', String(i % 6));
+        io3.observe(el);
+      });
+    }
+  }
+
+  // 6. More work: a red line runs under each row once; on a mouse, the cover follows the pointer.
+  const more = document.querySelector('.more-work');
+  if (more) {
+    more.querySelectorAll('a').forEach((a, i) => a.style.setProperty('--n', String(i)));
+    if (!still && 'IntersectionObserver' in window) {
+      const io4 = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) { more.classList.add('swept'); io4.disconnect(); }
+      }, { rootMargin: '0px 0px -25% 0px' });
+      io4.observe(more.querySelector('ul'));
+    }
+    const box = more.querySelector('.mw-preview');
+    if (box && !still && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      const pics = [...box.querySelectorAll('[data-preview]')];
+      let x = 0, y = 0, tx = 0, ty = 0, raf = 0;
+      const step = () => {
+        x += (tx - x) * 0.18; y += (ty - y) * 0.18;
+        box.style.transform = `translate(${x}px, ${y}px)`;
+        raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.5 ? requestAnimationFrame(step) : 0;
+      };
+      more.querySelectorAll('a[data-preview]').forEach((a) => {
+        a.addEventListener('mouseenter', () => {
+          pics.forEach((p) => p.classList.toggle('on', p.dataset.preview === a.dataset.preview));
+          box.classList.add('on');
+        });
+        a.addEventListener('mouseleave', () => box.classList.remove('on'));
+      });
+      more.addEventListener('mousemove', (e) => {
+        const r = more.getBoundingClientRect();
+        tx = e.clientX - r.left + 24; ty = e.clientY - r.top - box.offsetHeight / 2;
+        if (!box.classList.contains('on')) { x = tx; y = ty; }
+        if (!raf) raf = requestAnimationFrame(step);
+      });
+    }
   }
 })();
