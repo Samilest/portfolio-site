@@ -26,5 +26,9 @@
     "service": "web3forms",
     "accessKey": "7853550a-6578-495e-a763-a8a95c73ab94",
     "fromName": "Saman Nooraie Website"
+  },
+  "analytics": {
+    "service": "cloudflare-web-analytics",
+    "token": "cc9b75ad47bd41008aeeb4c83e5e8bc1"
   }
 }

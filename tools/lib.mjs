@@ -105,7 +105,9 @@ ${description ? `<meta name="twitter:description" content="${esc(description)}">
 <link rel="stylesheet" href="${root}assets/css/base.css">
 <link rel="stylesheet" href="${root}assets/css/site.css">
 <script src="${root}assets/js/site.js" defer></script>
-</head>
+${site.analytics ? `<!-- Cloudflare Web Analytics: page views only, no cookies. -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${site.analytics.token}"}'></script>
+` : ''}</head>
 <body class="${cls}">
 ${body}
 </body>
