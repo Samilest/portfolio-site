@@ -759,3 +759,28 @@ body, .body, .small, .work-cat, .review figcaption, .chip { letter-spacing: -0.0
 .send.is-sent:disabled { opacity: 1; cursor: default; }
 .lightbox.closing { background: rgba(5, 5, 5, 0); transition: background-color 0.35s var(--ease); }
 .lightbox.closing button { opacity: 0; }
+
+/* ---------- Hero name entrance (2026-12-13) ---------- */
+/* A red line draws out from the centre; the letters rise from behind it; the line leaves. */
+.hero-name .line { position: relative; overflow-x: visible; overflow-y: clip; overflow-clip-margin: 0.02em; padding-top: 0.04em; }
+.hero-name .line { width: fit-content; margin-inline: auto; }
+.hero-name .line::after { content: ""; position: absolute; left: -0.06em; right: 0.02em; bottom: 0; height: 3px; background: var(--red); transform: scaleX(0); pointer-events: none; }
+.hero-name .ch { animation: name-rise 0.95s cubic-bezier(0.19, 1, 0.22, 1) both; animation-delay: calc(var(--i) * 45ms + 380ms); }
+.hero-name .line + .line .ch { animation-delay: calc(var(--i) * 45ms + 520ms); }
+.hero-name .line::after { animation: name-rule 1.5s cubic-bezier(0.65, 0, 0.35, 1) both; animation-delay: 0.05s; }
+.hero-name .line + .line::after { animation-delay: 0.19s; }
+@keyframes name-rise { from { transform: translateY(104%); } to { transform: none; } }
+@keyframes name-rule {
+  0% { transform: scaleX(0); transform-origin: 50% 50%; }
+  30% { transform: scaleX(1); transform-origin: 50% 50%; }
+  62% { transform: scaleX(1); transform-origin: 100% 50%; }
+  100% { transform: scaleX(0); transform-origin: 100% 50%; }
+}
+.hero-role, .hero-pitch, .availability, .hero-ctas { animation-delay: 1.05s; }
+.hero-pitch { animation-delay: 1.13s; }
+.availability { animation-delay: 1.21s; }
+.hero-ctas { animation-delay: 1.29s; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-name .ch, .hero-name .line::after { animation: none; }
+  .hero-name .line::after { display: none; }
+}
