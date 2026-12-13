@@ -15,7 +15,6 @@ const EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 const per = (o, tag = 'span') => `<${tag} class="only-desktop">${esc(o.desktop)}</${tag}><${tag} class="only-tablet">${esc(o.tablet)}</${tag}><${tag} class="only-phone">${esc(o.phone)}</${tag}>`;
 const letters = (word) => [...word].map((c, i) => `<span class="ch" style="--i:${i}">${esc(c)}</span>`).join('');
 
-const CLIENTS = ['Canmur', 'G&A Robot', 'Melkinvest', 'Knowingly', 'Xperdi', 'Hypnotic Dirge Records', 'Dastan'];
 // One name per project, shared by its home card and its page's first picture (page transitions).
 const vtName = (slug) => 'work-' + slug.replace(/[^a-z0-9]+/gi, '-').replace(/-+$/, '');
 const workData = (slug) => JSON.parse(readFileSync(`content/works/${slug}.json`));
@@ -50,10 +49,6 @@ function buildHome() {
     <div class="hero-ctas">${button('#contact', 'Start a Project')}${button(L.resume, 'View Resume', { ext: true, quiet: true })}</div>
   </section>
 
-  <section class="clients" aria-label="Clients">
-    <p class="clients-label">Clients include</p>
-    <ul class="clients-list">${CLIENTS.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
-  </section>
 
   <section class="works" id="works">
     <div class="works-head">

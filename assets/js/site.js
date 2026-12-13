@@ -115,7 +115,7 @@
   // 5. Content below the first screen rises in once as it scrolls into view.
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!still && 'IntersectionObserver' in window) {
-    const groups = ['.clients-list li', '.works-head > *', '.works-grid .work', '.more-work-title', '.reviews .h2', '.review', '.profile-photo', '.profile-text > *', '.services .h2', '.services-list li', '.experience .h2', '.exp-list li', '.beyond .h2', '.beyond-card', '.contact-side > *', '.contact-form', '.wp-intro > *', '.wp-case .h2', '.wp-case-text', '.wp-next-band'];
+    const groups = ['.works-head > *', '.works-grid .work', '.more-work-title', '.reviews .h2', '.review', '.profile-photo', '.profile-text > *', '.services .h2', '.services-list li', '.experience .h2', '.exp-list li', '.beyond .h2', '.beyond-card', '.contact-side > *', '.contact-form', '.wp-intro > *', '.wp-case .h2', '.wp-case-text', '.wp-next-band'];
     const io3 = new IntersectionObserver((entries) => {
       for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io3.unobserve(e.target); }
     }, { rootMargin: '0px 0px -8% 0px' });
