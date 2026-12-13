@@ -637,3 +637,57 @@ body, .body, .small, .work-cat, .review figcaption, .chip { letter-spacing: -0.0
 .lb-next { right: 16px; }
 .lightbox button:hover { background: rgba(255, 255, 255, 0.22); }
 @media (max-width: 809.98px) { .lightbox { padding: 12px; } }
+/* Profile photo a size smaller (Saman, 2026-12-12). */
+.profile { grid-template-columns: 380px minmax(0, 1fr); gap: 72px; align-items: center; }
+@media (max-width: 1199.98px) { .profile { grid-template-columns: 1fr; } .profile-photo { max-width: 340px; } }
+@media (max-width: 809.98px) { .profile-photo { max-width: 260px; } }
+
+/* ---------- Phone pass (2026-12-12) ---------- */
+/* Red buttons: a flat face, without the dark frame and the red tick of the animated border. */
+.hero-ctas .btn:not(.btn-quiet), .profile-ctas .btn:not(.btn-quiet) { background: none; padding: 0; }
+.hero-ctas .btn:not(.btn-quiet) .btn-face, .profile-ctas .btn:not(.btn-quiet) .btn-face { padding: 0; background: none; }
+.hero-ctas .btn:not(.btn-quiet) .btn-face > span, .profile-ctas .btn:not(.btn-quiet) .btn-face > span { padding: 23px 33px; }
+
+@media (max-width: 809.98px) {
+  /* Header: one row, logo left, links right. */
+  .nav { height: 60px; padding: 0 20px; flex-direction: row; align-items: center; justify-content: space-between; }
+  .nav-logo img { width: 58px; height: 24px; }
+  .nav-links { margin-top: 0; gap: 2px; }
+  .nav-links a { font-size: 15px; height: auto; padding: 4px 6px; }
+  html { scroll-padding-top: 60px; }
+  body > main, .more-page { padding-top: 60px; }
+  .wp-case { scroll-margin-top: 70px; }
+  .hero { padding-top: 48px; }
+  .flower-1 { top: 60px; }
+  .flower-2 { top: 208px; }
+
+  /* Buttons: full width, same height, stacked. */
+  .hero-ctas, .profile-ctas { flex-direction: column; align-items: stretch; gap: 12px; width: 100%; }
+  .hero-ctas { max-width: 350px; margin-left: auto; margin-right: auto; }
+  .hero-ctas .btn, .profile-ctas .btn { display: block; width: 100%; margin: 0; }
+  .hero-ctas .btn .btn-face > span, .profile-ctas .btn .btn-face > span { padding: 18px 20px; text-align: center; font-size: 16px; }
+  .profile-ctas { margin-top: 36px; }
+  .hero-ctas .btn:not(.btn-quiet) .btn-face > span, .profile-ctas .btn:not(.btn-quiet) .btn-face > span { padding: 19px 20px; }
+
+  /* Section heads. */
+  .works-head .plus { display: none; }
+  .works-intro { margin-top: 16px; padding-right: 0; color: #d4d4d4; }
+
+  /* Project cards: the name leads, the category follows. */
+  .work-head { height: auto; align-items: baseline; }
+  .work-title { font-size: 17px; font-weight: 500; }
+  .work-cat { font-size: 13px; }
+  .work-media { margin-top: 12px; }
+  .work-line { margin-top: 10px; }
+
+  /* Experience: company, then role and dates on their own line. */
+  .exp-list li { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px 0; }
+  .exp-list li .small:last-child { order: 2; color: #d4d4d4; }
+  .exp-list li .small:nth-child(2) { order: 3; }
+
+  /* Profile photo centred with the text column. */
+  .profile-photo { max-width: 260px; }
+}
+/* Case study lines up with the rest of the project page; one column of slides on phones. */
+.work-page .wp-case { padding-left: 0; padding-right: 0; }
+@media (max-width: 809.98px) { .gallery-2 { columns: 1; } }
