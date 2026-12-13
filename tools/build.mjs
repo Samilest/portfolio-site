@@ -16,6 +16,8 @@ const per = (o, tag = 'span') => `<${tag} class="only-desktop">${esc(o.desktop)}
 const letters = (word) => [...word].map((c, i) => `<span class="ch" style="--i:${i}">${esc(c)}</span>`).join('');
 
 const CLIENTS = ['Canmur', 'G&A Robot', 'Melkinvest', 'Knowingly', 'Xperdi', 'Hypnotic Dirge Records', 'Dastan'];
+// One name per project, shared by its home card and its page's first picture (page transitions).
+const vtName = (slug) => 'work-' + slug.replace(/[^a-z0-9]+/gi, '-').replace(/-+$/, '');
 const workData = (slug) => JSON.parse(readFileSync(`content/works/${slug}.json`));
 const yearOf = (j) => (j.project.info.find(([k]) => k === 'Year') || [])[1] || '';
 const decode = (s) => s.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
@@ -23,7 +25,7 @@ const firstSentence = (html) => { const t = decode(html).trim().split(/\n\s*\n/)
 
 export const workCard = (root, w, sizes) => `<article class="work">
       <div class="work-head"><h3 class="work-title">${esc(w.title)}</h3><p class="work-cat">${esc(w.category)} · ${esc(yearOf(workData(w.slug)))}</p></div>
-      <a class="work-media" href="${root}works/${w.slug}" aria-label="${esc(w.title)}">
+      <a class="work-media" href="${root}works/${w.slug}" aria-label="${esc(w.title)}" style="view-transition-name:${vtName(w.slug)}">
         ${img(root, w.cover, { alt: '', sizes })}
         <span class="view-pill">${EYE}<span>View project</span></span>
       </a>

@@ -20,7 +20,8 @@
     form.addEventListener('submit', async (ev) => {
       ev.preventDefault();
       const btn = form.querySelector('.send');
-      btn.disabled = true; say(form, 'Sending…', true);
+      const label = btn.dataset.label || (btn.dataset.label = btn.textContent);
+      btn.disabled = true; btn.classList.remove('is-sent'); btn.classList.add('is-sending'); btn.textContent = 'Sending'; say(form, '', true);
       try {
         const data = new FormData(form);
         data.set('subject', `New message from ${data.get('name')} - samannooraie.com`);
@@ -28,10 +29,13 @@
         const out = await res.json().catch(() => ({}));
         if (!res.ok || out.success !== true) throw new Error(out.message || res.status);
         form.reset();
+        btn.classList.add('is-sent'); btn.textContent = 'Sent ✓';
         say(form, 'Thank you! Your message has been sent. I usually reply within 24 hours.', true);
+        setTimeout(() => { btn.classList.remove('is-sent'); btn.textContent = label; btn.disabled = false; }, 5000);
       } catch {
+        btn.textContent = label; btn.disabled = false;
         say(form, 'Sorry, the message could not be sent. Please try again in a minute, or message me on LinkedIn.', false);
-      } finally { btn.disabled = false; }
+      } finally { btn.classList.remove('is-sending'); }
     });
   });
   if (location.search.includes('sent=1')) {
@@ -70,8 +74,25 @@
     let at = 0, back = null;
     const largest = (im) => { const set = (im.getAttribute('srcset') || '').split(',').map((s) => s.trim().split(/\s+/)); return set.length && set[0][0] ? set[set.length - 1][0] : im.currentSrc || im.src; };
     const show = (i) => { at = (i + pics.length) % pics.length; big.src = largest(pics[at]); big.alt = pics[at].alt; };
-    const open = (i) => { back = document.activeElement; show(i); box.classList.add('open'); document.documentElement.style.overflow = 'hidden'; box.querySelector('.lb-close').focus(); };
-    const close = () => { box.classList.remove('open'); document.documentElement.style.overflow = ''; if (back) back.focus(); };
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Move the large image so it sits exactly over the picture on the page (for growing out of it and back).
+    const from = (im) => { const a = im.getBoundingClientRect(), b = big.getBoundingClientRect(); return `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width}, ${a.height / b.height})`; };
+    const open = (i) => {
+      back = document.activeElement;
+      at = i; big.src = pics[i].currentSrc || pics[i].src; big.alt = pics[i].alt;
+      box.classList.add('open'); document.documentElement.style.overflow = 'hidden';
+      const hi = largest(pics[i]); if (hi !== big.src) { const pre = new Image(); pre.onload = () => { if (at === i) big.src = hi; }; pre.src = hi; }
+      if (!calm) requestAnimationFrame(() => big.animate([{ transform: from(pics[i]) }, { transform: 'none' }], { duration: 480, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }));
+      box.querySelector('.lb-close').focus();
+    };
+    const close = () => {
+      const done = () => { box.classList.remove('open'); document.documentElement.style.overflow = ''; if (back) back.focus(); };
+      if (calm) return done();
+      const r = pics[at].getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return done();
+      big.animate([{ transform: 'none' }, { transform: from(pics[at]) }], { duration: 380, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }).onfinish = done;
+      box.classList.add('closing'); setTimeout(() => box.classList.remove('closing'), 400);
+    };
     pics.forEach((im, i) => {
       im.tabIndex = 0;
       im.setAttribute('role', 'button');
@@ -142,4 +163,21 @@
       });
     }
   }
+
+  // 7. Header steps aside while reading down, returns on the way up; project pages show reading progress.
+  const nav = document.querySelector('.nav');
+  const bar = document.querySelector('body.work') ? document.body.appendChild(Object.assign(document.createElement('div'), { className: 'read-progress' })) : null;
+  if (bar) bar.setAttribute('aria-hidden', 'true');
+  let lastY = scrollY, ticking = false;
+  const onScroll = () => {
+    const y = scrollY;
+    if (nav && !nav.contains(document.activeElement)) {
+      if (y > 240 && y > lastY + 6) nav.classList.add('away');
+      else if (y < lastY - 6 || y < 240) nav.classList.remove('away');
+    }
+    if (bar) { const max = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`; }
+    lastY = y; ticking = false;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  if (nav) nav.addEventListener('focusin', () => nav.classList.remove('away'));
 })();

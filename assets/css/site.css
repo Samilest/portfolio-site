@@ -731,3 +731,31 @@ body, .body, .small, .work-cat, .review figcaption, .chip { letter-spacing: -0.0
   .more-work.swept a::after { animation: none; }
   .mw-preview { display: none; }
 }
+
+/* ---------- Motion, round two (2026-12-12) ---------- */
+/* Page transitions: pages cross-fade and a project's picture grows from its card into its page. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.35s; }
+  ::view-transition-group(*) { animation-duration: 0.6s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+}
+.nav { view-transition-name: site-nav; }
+
+/* Header steps aside while reading down and comes back on the way up. */
+.nav { transition: transform 0.45s var(--ease); }
+.nav.away { transform: translateY(-100%); }
+/* Reading progress on project pages. */
+.read-progress { position: fixed; left: 0; top: 0; z-index: 60; width: 100%; height: 2px; background: var(--red); transform: scaleX(0); transform-origin: left; pointer-events: none; }
+
+/* Contact form: fields light up; the button says what is happening. */
+.field input, .field textarea { transition: border-color 0.25s, box-shadow 0.35s var(--ease), background-color 0.25s; }
+.field input:focus, .field textarea:focus { box-shadow: 0 0 0 4px rgba(188, 31, 46, 0.18); background: #191919; }
+.field > span { transition: color 0.25s; }
+.field:focus-within > span { color: #fff; }
+.send { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+.send.is-sending::after { content: ""; width: 14px; height: 14px; border: 2px solid rgba(255, 255, 255, 0.35); border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.send.is-sent { background: #fff; color: #000; }
+.send.is-sent:disabled { opacity: 1; cursor: default; }
+.lightbox.closing { background: rgba(5, 5, 5, 0); transition: background-color 0.35s var(--ease); }
+.lightbox.closing button { opacity: 0; }

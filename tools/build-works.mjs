@@ -23,14 +23,15 @@ const smallBtn = (label, href) => href
   ? `<a class="chip" href="${esc(href)}"${/^https?:/.test(href) ? ' target="_blank" rel="noopener"' : ''}>${roll(label)}</a>`
   : `<span class="chip chip-off">${esc(label)}</span>`;
 
-function media(root, g, sizes, narrow = true) {
-  if (g.type === 'video') return `<div class="media media-video" style="aspect-ratio:${g.w} / ${g.h}">${video(root, g.src)}</div>`;
+function media(root, g, sizes, narrow = true, vt = '') {
+  const name = vt ? `;view-transition-name:${vt}` : '';
+  if (g.type === 'video') return `<div class="media media-video" style="aspect-ratio:${g.w} / ${g.h}${name}">${video(root, g.src)}</div>`;
   // The picture's own shape, so no empty bands: every gap is the grid gap.
   // Pictures taller than 4:3 are narrowed and centred so they are no taller than a 4:3 frame.
   const m = manifest.images[idOf(g.src)];
   const r = m && m.w ? m.w / m.h : g.w / g.h;
   const width = narrow && r < 4 / 3 ? `;width:${(r * 75).toFixed(2)}%` : '';
-  return `<div class="media" style="aspect-ratio:${m && m.w ? `${m.w} / ${m.h}` : `${g.w} / ${g.h}`}${width}">${img(root, idOf(g.src), { sizes })}</div>`;
+  return `<div class="media" style="aspect-ratio:${m && m.w ? `${m.w} / ${m.h}` : `${g.w} / ${g.h}`}${width}${name}">${img(root, idOf(g.src), { sizes })}</div>`;
 }
 
 // One page per project: the overview, its gallery, then the case study on the
@@ -58,7 +59,7 @@ function render(w, data, index) {
       </div>
       <dl class="wp-info">${d.info.filter(([k]) => k !== 'Credits').map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
     </div>
-    <div class="gallery">${d.gallery.map((g) => media(root, g, '(max-width: 1440px) 100vw, 1385px')).join('\n      ')}</div>
+    <div class="gallery">${d.gallery.map((g, i) => media(root, g, '(max-width: 1440px) 100vw, 1385px', true, i ? '' : 'work-' + w.slug.replace(/[^a-z0-9]+/gi, '-').replace(/-+$/, ''))).join('\n      ')}</div>
   </section>
   ${hasCase ? `<section class="wp-case" id="case-study" aria-labelledby="cs-h">
     <h2 class="h2" id="cs-h">Case Study</h2>
