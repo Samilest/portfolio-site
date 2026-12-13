@@ -784,3 +784,13 @@ body, .body, .small, .work-cat, .review figcaption, .chip { letter-spacing: -0.0
   .hero-name .ch, .hero-name .line::after { animation: none; }
   .hero-name .line::after { display: none; }
 }
+
+/* ---------- Reviews: one phrase carries the top quote; each review leads to its project (2026-12-13) ---------- */
+.review-top blockquote { font-size: 30px; color: #8c8c8c; }
+.review-top blockquote strong { font-weight: inherit; color: #fff; }
+.review-go { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin-top: -2px; font-size: 14px; font-weight: 500; letter-spacing: 0.02em; text-transform: uppercase; color: #fff; border-bottom: 1px solid rgba(255, 255, 255, 0.25); padding-bottom: 3px; transition: color 0.25s, border-color 0.25s; }
+.review-go span { display: inline-block; transition: transform 0.35s var(--ease); }
+.review-go:hover { color: var(--red); border-color: var(--red); }
+.review-go:hover span { transform: translateX(4px); }
+@media (max-width: 1199.98px) { .review-top blockquote { font-size: 24px; } }
+@media (prefers-reduced-motion: reduce) { .review-go span { transition: none; } }

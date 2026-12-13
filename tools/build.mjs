@@ -75,8 +75,9 @@ function buildHome() {
     <h2 class="h2">Client Reviews</h2>
     ${(() => { const [top, ...rest] = [...h.reviews].sort((a, b) => b.text.length - a.text.length);
       const fig = (r, cls) => `<figure class="review ${cls}">
-        <blockquote>${esc(r.text)}</blockquote>
-        <figcaption><span class="review-by">${esc(r.by)}</span><a class="review-co" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.company)}</a></figcaption>
+        <blockquote>${r.highlight && r.text.includes(r.highlight) ? esc(r.text).replace(esc(r.highlight), `<strong>${esc(r.highlight)}</strong>`) : esc(r.text)}</blockquote>
+        <figcaption><span class="review-by">${esc(r.by)}</span><a class="review-co" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.company)}</a></figcaption>${r.project ? `
+        <a class="review-go" href="${root}works/${r.project}">View the project <span aria-hidden="true">→</span></a>` : ''}
       </figure>`;
       return `<div class="reviews-grid">${fig(top, 'review-top')}<div class="reviews-rest">${rest.map((r) => fig(r, '')).join('')}</div></div>`; })()}
   </section>

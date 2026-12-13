@@ -37,13 +37,15 @@
       "company": "Hypnotic Dirge Records",
       "url": "https://www.hypnoticdirgerecords.com/",
       "text": "It has been an absolute honor to get to know him closer and work with him over the years. I can absolutely say that any organization would be doing themselves a favor by working with Saman if they need an artist or graphic designer.",
-      "by": "Nicolas Fernandes-Skog, Founder"
+      "by": "Nicolas Fernandes-Skog, Founder",
+      "project": "hypnotic-dirge-records"
     },
     {
       "company": "Knowingly",
       "url": "https://knowingly.co/",
-      "text": "Saman has a keen eye for detail and is always open to feedback and new ideas. He is a great listener and brings a whole new dimension to your view based on your needs. His creativity and problem-solving skills are unparalleled, and he consistently deliver high-quality work.",
-      "by": "Mahsa Sorbi, Founder"
+      "text": "Saman has a keen eye for detail and is always open to feedback and new ideas. He is a great listener and brings a whole new dimension to your view based on your needs. His creativity and problem-solving skills are unparalleled, and he consistently deliver[s] high-quality work.",
+      "by": "Mahsa Sorbi, Founder",
+      "project": "knowingly"
     },
     {
       "company": "Xperdi",
@@ -55,7 +57,9 @@
       "company": "G&A Robot",
       "url": "https://www.garobot.com/",
       "text": "I had the pleasure of working with Saman at G&A ROBOT, where he served as our Brand Designer. Saman consistently demonstrated creativity, strong design sense, and a deep understanding of our brand vision. He worked hard to develop visual materials that elevated our marketing campaigns, from packaging to digital content, always paying attention to detail and maintaining consistency across all touchpoints.",
-      "by": "Jeffery Han, Marketing Manager"
+      "by": "Jeffery Han, Marketing Manager",
+      "project": "g-a-robot",
+      "highlight": "a deep understanding of our brand vision"
     }
   ],
   "motion": {
