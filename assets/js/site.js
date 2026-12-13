@@ -30,7 +30,7 @@
         form.reset();
         say(form, 'Thank you! Your message has been sent. I usually reply within 24 hours.', true);
       } catch {
-        say(form, 'Sorry, the message could not be sent. Please e-mail me instead: ' + form.dataset.email, false);
+        say(form, 'Sorry, the message could not be sent. Please try again in a minute, or message me on LinkedIn.', false);
       } finally { btn.disabled = false; }
     });
   });

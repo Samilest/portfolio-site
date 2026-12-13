@@ -50,17 +50,15 @@ export function header(root) {
 
 // intro: { desktop, tablet, phone } texts; `{email}` becomes the e-mail link.
 export function contact(root, intro, { flower = false } = {}) {
-  const mail = `<a class="red" href="mailto:${site.email}">My E-mail</a>`;
-  const t = (s) => esc(s).replace('{email}', mail);
+  const t = (s) => esc(s);
   return `<section class="contact" id="contact">
   ${flower ? `<div class="flower flower-4 reveal-flower" aria-hidden="true">${img(root, site.flowers.four, { sizes: '55vw' })}</div>` : ''}
   <div class="contact-side">
     <h2 class="h2 contact-title">Let’s build<br>your brand</h2>
     <p class="body contact-intro">${t(intro.desktop)}</p>
-    <a class="contact-mail" href="mailto:${site.email}">${esc(site.email)}</a>
     <p class="contact-social"><a href="${site.links.linkedin}" target="_blank" rel="noopener">LinkedIn ↗</a><a href="${site.links.behance}" target="_blank" rel="noopener">Behance ↗</a><a href="${site.links.instagram}" target="_blank" rel="noopener">Instagram ↗</a></p>
   </div>
-  <form class="contact-form" action="https://api.web3forms.com/submit" method="POST" data-ajax="https://api.web3forms.com/submit" data-email="${esc(site.email)}">
+  <form class="contact-form" action="https://api.web3forms.com/submit" method="POST" data-ajax="https://api.web3forms.com/submit">
     <input type="hidden" name="access_key" value="${esc(site.form.accessKey)}">
     <input type="hidden" name="from_name" value="${esc(site.form.fromName)}">
     <input type="hidden" name="subject" value="New message from samannooraie.com">

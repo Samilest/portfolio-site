@@ -49,14 +49,13 @@ const contact = (root) => `<section class="contact" id="contact" aria-labelledby
     <p class="label">Contact</p>
     <h2 id="contact-h">Have a project or a role in mind?</h2>
     <p class="lede">Tell me what you are building. I reply within 24 hours, from Vancouver (Pacific time).</p>
-    <p class="direct"><a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p>
     <ul class="socials">
       <li><a href="${esc(L.linkedin)}" target="_blank" rel="noopener">LinkedIn</a></li>
       <li><a href="${esc(L.behance)}" target="_blank" rel="noopener">Behance</a></li>
       <li><a href="${esc(L.instagram)}" target="_blank" rel="noopener">Instagram</a></li>
     </ul>
   </div>
-  <form class="v2-form" action="https://api.web3forms.com/submit" method="POST" data-ajax="https://api.web3forms.com/submit" data-email="${esc(site.email)}">
+  <form class="v2-form" action="https://api.web3forms.com/submit" method="POST" data-ajax="https://api.web3forms.com/submit">
     <input type="hidden" name="access_key" value="${esc(site.form.accessKey)}">
     <input type="hidden" name="from_name" value="${esc(site.form.fromName)}">
     <input type="hidden" name="subject" value="New message from samannooraie.com">

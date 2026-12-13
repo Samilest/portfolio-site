@@ -42,7 +42,7 @@
         form.reset();
         say(form, 'Message sent. I usually reply within 24 hours.', true);
       } catch {
-        say(form, `The message could not be sent. Write to ${form.dataset.email} instead.`, false);
+        say(form, "The message could not be sent. Please try again in a minute, or message me on LinkedIn.", false);
       } finally { btn.disabled = false; }
     });
   });
