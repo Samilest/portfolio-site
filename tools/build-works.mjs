@@ -4,11 +4,9 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { site, manifest, esc, img, video, roll, header, contact, footer, page } from './lib.mjs';
 
 const works = JSON.parse(readFileSync('content/works.json'));
-const intro = {
-  desktop: "Reach out to me for inquiries or start your project. I'm here to assist you!",
-  tablet: "Reach out to me for inquiries or start your project. I'm here to assist you!",
-  phone: "Reach out to me for inquiries or start your project. I'm here to assist you!",
-};
+const intro = JSON.parse(readFileSync('content/home.json')).contactIntro;
+// Left over from the old two-page layout: the case study is now further down this page.
+const dropPointer = (html) => html.replace(/\s*To read the case study on my design process, please click below\.?/g, '');
 
 const idOf = (src) => new URL(src).pathname.split('/').pop();
 
@@ -40,7 +38,7 @@ function media(root, g, sizes, narrow = true) {
 function render(w, data, index) {
   const root = '../../';
   const d = data.project, cs = data.caseStudy;
-  const prev = works[index - 1], next = works[index + 1];
+  const prev = works[index - 1], nextW = works[(index + 1) % works.length];
   const self = `${root}works/${w.slug}`;
   const links = d.links
     .filter((l) => !/case study/i.test(l.label))
@@ -55,10 +53,10 @@ function render(w, data, index) {
     <div class="wp-intro">
       <div class="wp-left">
         <p class="wp-label">${esc(d.label || 'Description')}</p>
-        <div class="body wp-desc">${d.description}</div>
+        <div class="body wp-desc">${dropPointer(d.description)}</div>
         ${links.length ? `<div class="wp-links">${links.map((l) => smallBtn(l.label, l.href)).join('')}</div>` : ''}
       </div>
-      <dl class="wp-info">${d.info.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+      <dl class="wp-info">${d.info.filter(([k]) => k !== 'Credits').map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
     </div>
     <div class="gallery">${d.gallery.map((g) => media(root, g, '(max-width: 1440px) 100vw, 1385px')).join('\n      ')}</div>
   </section>
@@ -68,9 +66,12 @@ function render(w, data, index) {
     ${cs.links.filter((l) => l.href && !/case study/i.test(l.label) && local(l.href, root).replace(/\/$/, '') !== self).length ? `<div class="wp-links">${cs.links.filter((l) => l.href && !/case study/i.test(l.label) && local(l.href, root).replace(/\/$/, '') !== self).map((l) => smallBtn(l.label, local(l.href, root))).join('')}</div>` : ''}
     ${cs.gallery.length ? `<div class="gallery gallery-2">${cs.gallery.map((g) => media(root, g, '(max-width: 809px) 50vw, 50vw', false)).join('\n      ')}</div>` : ''}
   </section>` : ''}
-  <nav class="wp-pager" aria-label="More projects">
-    ${prev ? `<a class="wp-prev" href="${root}works/${prev.slug}"><span class="wp-pager-title">${esc(prev.title)}</span><span class="wp-pager-label">Previous project</span></a>` : '<span></span>'}
-    ${next ? `<a class="wp-next" href="${root}works/${next.slug}"><span class="wp-pager-title">${esc(next.title)}</span><span class="wp-pager-label">Next project</span></a>` : '<span></span>'}
+  <nav class="wp-next-band" aria-label="Next project">
+    <a href="${root}works/${nextW.slug}">
+      <span class="nb-media">${img(root, nextW.cover, { sizes: '(max-width: 809px) 100vw, 50vw' })}</span>
+      <span class="nb-text"><span class="nb-label">Next project</span><span class="nb-title">${esc(nextW.title)}</span><span class="nb-cat">${esc(nextW.category)}</span><span class="nb-go">View project →</span></span>
+    </a>
+    ${prev ? `<a class="nb-prev" href="${root}works/${prev.slug}">← ${esc(prev.title)}</a>` : ''}
   </nav>
   ${contact(root, intro)}
 </main>

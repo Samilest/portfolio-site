@@ -11,7 +11,7 @@
   },
   "works": {
     "title": "Selected Works",
-    "intro": "Selected brand and product work, focused on outcomes, not just visuals."
+    "intro": "Brand identities and product design for startups and growing companies."
   },
   "behance": {
     "title": "View My Behance",
@@ -27,7 +27,7 @@
   "profile": {
     "photo": "4XOE40octQ5y8sHcqfu05fHaAWI.jpg",
     "paragraphs": [
-      "I’m a Vancouver-based Senior Brand & Visual Designer with 15+ years of experience creating visual identities, digital experiences, and motion-driven content for startups and businesses across multiple industries.",
+      "I’m Saman Nooraie, but you can call me Sam. I’m a Vancouver-based Senior Brand & Visual Designer with 15+ years of experience creating visual identities, digital experiences, and motion-driven content for startups and businesses across multiple industries.",
       "My work combines branding, UI/UX, and visual storytelling to build cohesive systems that feel both functional and emotionally engaging. Over the years, I’ve collaborated with clients across Canada, Sweden, Ukraine, Turkey, and the Middle East, helping translate ideas into clear and modern visual experiences.",
       "Alongside client work, I’m also interested in AI-assisted product development and digital tools that bridge design, usability, and emerging technologies."
     ]
@@ -120,7 +120,7 @@
   ],
   "contactIntro": {
     "desktop": "Have a project or role in mind? I usually reply within 24 hours. Based in Vancouver, Pacific time.",
-    "tablet": "Reach out to me via {email} or the form below for inquiries and start your project. I'm here to assist you! Based in Vancouver, Pacific time.",
-    "phone": "Reach out to me via {email} or the form below for inquiries and start your project. I'm here to assist you! Based in Vancouver, Pacific time."
+    "tablet": "Have a project or role in mind? I usually reply within 24 hours. Based in Vancouver, Pacific time.",
+    "phone": "Have a project or role in mind? I usually reply within 24 hours. Based in Vancouver, Pacific time."
   }
 }

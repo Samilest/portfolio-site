@@ -4,42 +4,48 @@
     "title": "Canmur",
     "category": "Visual Brand Identity",
     "cover": "qnhs198zuMITpDrKaHm12zDy0.jpg",
-    "featured": true
+    "featured": true,
+    "line": "A refined visual identity for a Canadian logistics company, built on trust and efficiency."
   },
   {
     "slug": "g-a-robot",
     "title": "G&A ROBOT",
     "category": "Visual Brand Identity",
     "cover": "HHlwvOGZIkOO4LHyYIpTTYfVI.jpg",
-    "featured": true
+    "featured": true,
+    "line": "A refreshed identity for a Vancouver robotic food-vending company, across digital and physical touchpoints."
   },
   {
     "slug": "melkinvest",
     "title": "Melkinvest",
     "category": "Visual Brand Identity",
     "cover": "NCq3OF4RvnQhjpqXMgPMpsENBxI.jpg",
-    "featured": true
+    "featured": true,
+    "line": "A clear, elegant brand system for a real estate investment firm in Turkey."
   },
   {
     "slug": "g-a-robot-(mobile-app)",
     "title": "G&A ROBOT (Mobile App)",
     "category": "UI/UX",
     "cover": "5Pt9g4LFKDwyklBXpYKs4GUwHs4.png",
-    "featured": true
+    "featured": true,
+    "line": "The ordering app, designed in Figma with the development team, for customers across multiple locations."
   },
   {
     "slug": "knowingly",
     "title": "Knowingly",
     "category": "Visual Brand Identity",
     "cover": "hDuZtCYLIPZ4I8ga8yCSlzFmU.jpg",
-    "featured": true
+    "featured": true,
+    "line": "A launch identity for a Swedish platform built on shared knowledge."
   },
   {
     "slug": "art-droid",
     "title": "Art Droid",
     "category": "UI/UX",
     "cover": "luQ8vdlyqIVvJ169uVgVIRGOF38.jpg",
-    "featured": true
+    "featured": true,
+    "line": "A redesign of the WikiArt mobile experience, made for exploring paintings and artists."
   },
   {
     "slug": "dastan",

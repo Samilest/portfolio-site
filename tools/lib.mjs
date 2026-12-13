@@ -40,10 +40,10 @@ export function header(root) {
   return `<header class="nav">
   <a class="nav-logo" href="${root}" aria-label="Home">${img(root, site.logo, { alt: 'Logo', sizes: '80px', eager: true })}</a>
   <nav class="nav-links" aria-label="Main">
-    <a href="${root}#works">${roll('Works')}</a>
-    <a href="${root}#about">${roll('About')}</a>
-    <a href="${root}#contact">${roll('Contact')}</a>
-    <a class="nav-resume" href="${esc(L.resume)}" target="_blank" rel="noopener">${roll('Resume')}</a>
+    <a href="${root}#works" data-section="works">${roll('Works')}</a>
+    <a href="${root}#about" data-section="about">${roll('About')}</a>
+    <a href="${root}#contact" data-section="contact">${roll('Contact')}</a>
+    <a class="nav-resume" href="${esc(L.resume)}" target="_blank" rel="noopener">${roll('Resume ↗')}</a>
   </nav>
 </header>`;
 }
@@ -54,20 +54,22 @@ export function contact(root, intro, { flower = false } = {}) {
   const t = (s) => esc(s).replace('{email}', mail);
   return `<section class="contact" id="contact">
   ${flower ? `<div class="flower flower-4 reveal-flower" aria-hidden="true">${img(root, site.flowers.four, { sizes: '55vw' })}</div>` : ''}
-  <h2 class="h2">Get in touch</h2>
-  <p class="body contact-intro">
-    <span class="only-desktop">${t(intro.desktop)}</span><span class="only-tablet">${t(intro.tablet)}</span><span class="only-phone">${t(intro.phone)}</span>
-  </p>
+  <div class="contact-side">
+    <h2 class="h2 contact-title">Let’s build<br>your brand</h2>
+    <p class="body contact-intro">${t(intro.desktop)}</p>
+    <a class="contact-mail" href="mailto:${site.email}">${esc(site.email)}</a>
+    <p class="contact-social"><a href="${site.links.linkedin}" target="_blank" rel="noopener">LinkedIn ↗</a><a href="${site.links.behance}" target="_blank" rel="noopener">Behance ↗</a><a href="${site.links.instagram}" target="_blank" rel="noopener">Instagram ↗</a></p>
+  </div>
   <form class="contact-form" action="https://api.web3forms.com/submit" method="POST" data-ajax="https://api.web3forms.com/submit" data-email="${esc(site.email)}">
     <input type="hidden" name="access_key" value="${esc(site.form.accessKey)}">
     <input type="hidden" name="from_name" value="${esc(site.form.fromName)}">
     <input type="hidden" name="subject" value="New message from samannooraie.com">
     <input type="hidden" name="redirect" value="${esc(site.url)}/?sent=1#contact">
     <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <label class="field"><span>Name</span><input name="name" type="text" placeholder="Enter your name" autocomplete="name" required></label>
-    <label class="field"><span>Email</span><input name="email" type="email" placeholder="Enter your email" autocomplete="email" required></label>
-    <label class="field field-wide"><span>Message</span><textarea name="message" placeholder="Enter your message" required></textarea></label>
-    <button class="send" type="submit">Send your message</button>
+    <label class="field"><span>Name</span><input name="name" type="text" placeholder="Your name" autocomplete="name" required></label>
+    <label class="field"><span>Email</span><input name="email" type="email" placeholder="you@company.com" autocomplete="email" required></label>
+    <label class="field field-wide"><span>Message</span><textarea name="message" placeholder="Tell me about the project, timeline and budget" required></textarea></label>
+    <button class="send" type="submit">Send message</button>
   </form>
 </section>`;
 }
@@ -77,7 +79,7 @@ export function footer(root) {
   return `<footer class="foot">
   <a class="foot-logo" href="${root}" aria-label="Home">${img(root, site.logo, { alt: 'Footer Logo', sizes: '60px' })}</a>
   <p class="body foot-copy">Copyright © ${new Date().getFullYear()} SAMAN NOORAIE</p>
-  <p class="body foot-links"><a class="red" href="${L.behance}" target="_blank" rel="noopener">Behance</a><a class="red" href="${L.instagram}" target="_blank" rel="noopener">Instagram</a><a class="red" href="${L.linkedin}" target="_blank" rel="noopener">LinkedIn</a></p>
+  <p class="body foot-links"><a href="${L.behance}" target="_blank" rel="noopener">Behance</a><a href="${L.instagram}" target="_blank" rel="noopener">Instagram</a><a href="${L.linkedin}" target="_blank" rel="noopener">LinkedIn</a></p>
 </footer>`;
 }
 

@@ -15,6 +15,7 @@ const EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 const per = (o, tag = 'span') => `<${tag} class="only-desktop">${esc(o.desktop)}</${tag}><${tag} class="only-tablet">${esc(o.tablet)}</${tag}><${tag} class="only-phone">${esc(o.phone)}</${tag}>`;
 const letters = (word) => [...word].map((c, i) => `<span class="ch" style="--i:${i}">${esc(c)}</span>`).join('');
 
+const CLIENTS = ['Canmur', 'G&A Robot', 'Melkinvest', 'Knowingly', 'Xperdi', 'Hypnotic Dirge Records', 'Dastan'];
 const workData = (slug) => JSON.parse(readFileSync(`content/works/${slug}.json`));
 const yearOf = (j) => (j.project.info.find(([k]) => k === 'Year') || [])[1] || '';
 const decode = (s) => s.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
@@ -26,13 +27,12 @@ export const workCard = (root, w, sizes) => `<article class="work">
         ${img(root, w.cover, { alt: '', sizes })}
         <span class="view-pill">${EYE}<span>View project</span></span>
       </a>
-      <p class="work-line">${esc(firstSentence(workData(w.slug).project.description))}</p>
+      <p class="work-line">${esc(w.line || firstSentence(workData(w.slug).project.description))}</p>
     </article>`;
 
 function buildHome() {
   const root = '';
   const h = home;
-  const ticker = [...h.behance.images, ...h.behance.images].map((id) => `<li>${img(root, id, { sizes: '(max-width: 809px) 380px, 33vw' })}</li>`).join('');
   const body = `${header(root)}
 <div class="flowers" aria-hidden="true">
   <div class="flower flower-1">${img(root, site.flowers.one, { sizes: '(max-width: 809px) 113vw, 108vw', eager: true })}</div>
@@ -48,6 +48,11 @@ function buildHome() {
     <div class="hero-ctas">${button('#contact', 'Start a Project')}${button(L.resume, 'View Resume', { ext: true, quiet: true })}</div>
   </section>
 
+  <section class="clients" aria-label="Clients">
+    <p class="clients-label">Clients include</p>
+    <ul class="clients-list">${CLIENTS.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
+  </section>
+
   <section class="works" id="works">
     <div class="works-head">
       <h2 class="h2">${esc(h.works.title)}</h2>
@@ -59,30 +64,22 @@ function buildHome() {
     </div>
     <div class="more-work">
       <h3 class="more-work-title">More work</h3>
-      <ul>${works.filter((w) => !w.featured).map((w) => `<li><a href="${root}works/${w.slug}"><span class="mw-title">${esc(w.title)}</span><span class="mw-cat">${esc(w.category)}</span><span class="mw-year">${esc(yearOf(workData(w.slug)))}</span></a></li>`).join('')}</ul>
+      <ul>${works.filter((w) => !w.featured).map((w) => `<li><a href="${root}works/${w.slug}"><span class="mw-title">${esc(w.title)}</span><span class="mw-cat">${esc(w.category)}</span><span class="mw-year">${esc(yearOf(workData(w.slug)))}</span></a></li>`).join('')}<li><a href="${L.behance}" target="_blank" rel="noopener"><span class="mw-title">More on Behance</span><span class="mw-cat">Archive</span><span class="mw-year">↗</span></a></li></ul>
     </div>
-  </section>
-
-  <section class="behance">
-    <h2 class="h2">${esc(h.behance.title)}</h2>
-    <div class="ticker"><ul class="ticker-track">${ticker}</ul></div>
-    <div class="center">${button(L.behance, 'More Projects', { ext: true })}</div>
   </section>
 
   <section class="reviews">
     <h2 class="h2">Client Reviews</h2>
-    <div class="reviews-grid">
-    ${h.reviews.map((r) => `<figure class="review">
-        <a class="review-co" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.company)}</a>
-        <blockquote class="body">${esc(r.text)}</blockquote>
-        <figcaption>${esc(r.by)}</figcaption>
-      </figure>`).join('\n    ')}
-    </div>
+    ${(() => { const [top, ...rest] = [...h.reviews].sort((a, b) => b.text.length - a.text.length);
+      const fig = (r, cls) => `<figure class="review ${cls}">
+        <blockquote>${esc(r.text)}</blockquote>
+        <figcaption><span class="review-by">${esc(r.by)}</span><a class="review-co" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.company)}</a></figcaption>
+      </figure>`;
+      return `<div class="reviews-grid">${fig(top, 'review-top')}<div class="reviews-rest">${rest.map((r) => fig(r, '')).join('')}</div></div>`; })()}
   </section>
 
   <section class="profile" id="about">
-    <div class="flower flower-3 reveal-flower" aria-hidden="true">${img(root, site.flowers.three, { sizes: '100vw' })}</div>
-    <div class="profile-photo">${img(root, h.profile.photo, { alt: 'Saman Nooraie Photo', sizes: '(max-width: 1199px) 350px, 380px' })}</div>
+    <div class="profile-photo">${img(root, h.profile.photo, { alt: 'Saman Nooraie', sizes: '(max-width: 809px) 100vw, 40vw' })}</div>
     <div class="profile-text">
       <h2 class="h2">Profile</h2>
       ${h.profile.paragraphs.map((p) => `<p class="body">${esc(p)}</p>`).join('\n      ')}
@@ -90,15 +87,17 @@ function buildHome() {
     </div>
   </section>
 
+  <div class="about-detail">
   <section class="services">
     <h2 class="h2">Services</h2>
-    <div class="body services-list">${[h.services.slice(0, 3), h.services.slice(3)].map((col) => `<ul>${col.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>`).join('')}</div>
+    <ul class="services-list">${h.services.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
   </section>
 
   <section class="experience">
     <h2 class="h2">Experience</h2>
-    <ul class="exp-list">${h.experience.map(([a, b, c]) => `<li><span class="body">${esc(a)}</span><span class="small">${esc(b)}</span><span class="small">${esc(c)}</span></li>`).join('')}</ul>
+    <ul class="exp-list">${h.experience.map(([a, b, c]) => `<li><span class="exp-co">${esc(a)}</span><span class="small">${esc(b)}</span><span class="small">${esc(c)}</span></li>`).join('')}</ul>
   </section>
+  </div>
 
   <section class="beyond">
     <h2 class="h2">Beyond Branding</h2>

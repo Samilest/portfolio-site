@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Share card</title>
+<style>
+@font-face { font-family: GS; src: url(../../assets/fonts/general-sans-600.woff2) format("woff2"); font-weight: 600; }
+@font-face { font-family: GS; src: url(../../assets/fonts/general-sans-500.woff2) format("woff2"); font-weight: 500; }
+@font-face { font-family: In; src: url(../../assets/fonts/inter-400.woff2) format("woff2"); }
+html, body { margin: 0; }
+.card { width: 1200px; height: 630px; box-sizing: border-box; padding: 64px 72px; background: #0f0f0f; color: #fff; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+.card::after { content: ""; position: absolute; right: -120px; top: -160px; width: 620px; height: 620px; border-radius: 50%; background: radial-gradient(circle, rgba(188, 31, 46, 0.35), rgba(188, 31, 46, 0) 68%); }
+.logo { width: 92px; }
+.name { margin-top: auto; font-family: GS; font-weight: 600; font-size: 132px; line-height: 0.92; letter-spacing: -0.08em; text-transform: uppercase; }
+.role { margin-top: 26px; font-family: GS; font-weight: 500; font-size: 38px; letter-spacing: -0.04em; color: #d4d4d4; }
+.meta { margin-top: 28px; display: flex; justify-content: space-between; font-family: In; font-size: 22px; color: #999; }
+.meta b { font-weight: 400; color: #fff; }
+.bar { position: absolute; left: 72px; right: 72px; bottom: 0; height: 6px; background: #bc1f2e; }
+</style></head>
+<body><div class="card">
+  <img class="logo" src="../../assets/img/RstuVanIqwz9jeGn8GwITEnOvI0-640.webp" alt="">
+  <div class="name">Sam<br>Nooraie</div>
+  <div class="role">Senior Brand &amp; Visual Designer</div>
+  <div class="meta"><span>Brand identity · UI/UX · Motion</span><b>samannooraie.com</b></div>
+  <div class="bar"></div>
+</div></body></html>
