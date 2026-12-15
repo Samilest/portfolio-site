@@ -24,7 +24,8 @@
       btn.disabled = true; btn.classList.remove('is-sent'); btn.classList.add('is-sending'); btn.textContent = 'Sending'; say(form, '', true);
       try {
         const data = new FormData(form);
-        data.set('subject', `New message from ${data.get('name')} - samannooraie.com`);
+        const pack = data.get('package');
+        data.set('subject', pack && pack !== 'Something else' ? `${pack} - new request from ${data.get('name')}` : `New message from ${data.get('name')} - samannooraie.com`);
         const res = await fetch(form.dataset.ajax, { method: 'POST', headers: { Accept: 'application/json' }, body: data });
         const out = await res.json().catch(() => ({}));
         if (!res.ok || out.success !== true) throw new Error(out.message || res.status);
@@ -181,12 +182,12 @@
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   if (nav) nav.addEventListener('focusin', () => nav.classList.remove('away'));
 
-  // 8. Packs: each one's picture comes alive under the mouse, or when it is in view on a touch screen.
+  // 8. Packs: "Get a price" picks the pack in the contact form. Each one's picture comes alive under the mouse, or when it is in view on a touch screen.
   const offer = document.querySelector('.offer');
   if (offer) {
     offer.querySelectorAll('.pack-go').forEach((a) => a.addEventListener('click', () => {
-      const msg = document.querySelector('.contact textarea');
-      if (msg && (!msg.value || msg.value.startsWith('I’m interested in: '))) msg.value = 'I’m interested in: ' + a.dataset.pack + '.\n';
+      const pick = [...document.querySelectorAll('.field-pack input')].find((r) => r.value === a.dataset.pack);
+      if (pick) pick.checked = true; // it also names the e-mail's subject
     }));
     const cards = [...offer.querySelectorAll('.pack')], chat = offer.querySelector('.a-chat');
     const q = chat.querySelector('.a-q span'), name = chat.querySelector('.a-a b'), note = chat.querySelector('.a-a span'), scenes = [...offer.querySelectorAll('.a-bg img')];

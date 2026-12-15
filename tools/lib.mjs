@@ -64,6 +64,7 @@ export function contact(root, intro, { flower = false } = {}) {
     <input type="hidden" name="subject" value="New message from samannooraie.com">
     <input type="hidden" name="redirect" value="${esc(site.url)}/?sent=1#contact">
     <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <fieldset class="field field-wide field-pack"><legend>I’m interested in</legend><div>${['Website', 'Brand + Website', 'Brand + Website + AI', 'Something else'].map((v, i) => `<label><input type="radio" name="package" value="${v}"${i === 3 ? ' checked' : ''}><span>${v}</span></label>`).join('')}</div></fieldset>
     <label class="field"><span>Name</span><input name="name" type="text" placeholder="Your name" autocomplete="name" required></label>
     <label class="field"><span>Email</span><input name="email" type="email" placeholder="you@company.com" autocomplete="email" required></label>
     <label class="field field-wide"><span>Message</span><textarea name="message" placeholder="Tell me about the project, timeline and budget" required></textarea></label>

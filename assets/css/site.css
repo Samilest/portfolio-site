@@ -862,3 +862,15 @@ body, .body, .small, .work-cat, .review figcaption, .chip { letter-spacing: -0.0
   .packs { margin-top: 28px; gap: 16px; } .pack { display: flex; } .pack-show { height: 280px; min-height: 0; } .s-win { height: 300px; }
   .a-a { width: 200px; } .pack-text { padding: 24px 20px 20px; } .pack h3 { font-size: 27px; } .pack-text > p { font-size: 16px; min-height: 0; } .pack ul { margin: 18px 0 22px; }
 }
+
+/* The pack asked about, chosen in the contact form. */
+.field-pack { min-width: 0; margin: 0; padding: 0; border: 0; }
+.field-pack legend { margin-bottom: 10px; padding: 0; font-family: var(--tight); font-size: 15px; font-weight: 500; line-height: 1.5; letter-spacing: 0; color: #d4d4d4; }
+.field-pack div { display: flex; flex-wrap: wrap; gap: 8px; }
+.field-pack label { position: relative; cursor: pointer; }
+.field-pack input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+.field-pack span { display: block; padding: 13px 16px; border: 1px solid #4a4848; border-radius: 10px; font-size: 16px; line-height: 20px; letter-spacing: 0; color: #d4d4d4; transition: background-color 0.25s, border-color 0.25s, color 0.25s; }
+.field-pack input:hover + span { border-color: #a0a0a0; color: #fff; }
+.field-pack input:checked + span { border-color: #fff; background: #fff; color: #111; }
+.field-pack input:focus-visible + span { outline: 2px solid #fff; outline-offset: 3px; }
+@media (max-width: 809.98px) { .field-pack div { display: grid; } }
