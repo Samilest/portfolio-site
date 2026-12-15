@@ -15,6 +15,32 @@ const EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 const per = (o, tag = 'span') => `<${tag} class="only-desktop">${esc(o.desktop)}</${tag}><${tag} class="only-tablet">${esc(o.tablet)}</${tag}><${tag} class="only-phone">${esc(o.phone)}</${tag}>`;
 const letters = (word) => [...word].map((c, i) => `<span class="ch" style="--i:${i}">${esc(c)}</span>`).join('');
 
+// Website packs: three choices drive one sample site (a made-up perfume house) with a real 3D bottle.
+const PACKS = [
+  ['Website', 'Custom design, fast, and yours to keep. No monthly website-builder fee.'],
+  ['Website + Brand', 'Logo, look and website, made together so they feel like one company.'],
+  ['Website + Smart Tool', 'Your site does something useful: shows your product in 3D, gives a price, or helps people choose.'],
+];
+const SCENTS = [['Ember', 'Blood orange, amber, smoke'], ['Midnight', 'Iris, cold air, musk'], ['Garden', 'Fig leaf, moss, rain']];
+const offer = (root) => `<section class="offer" id="websites" data-step="3" data-mood="0">
+    <div class="offer-head"><h2 class="h2">Websites that<br>do a job</h2><p class="offer-intro">Designed around your brand.<br>Built to bring you work.</p></div>
+    <div class="offer-packs">${PACKS.map(([t, d], i) => `
+      <div class="pack"><button type="button" class="pack-btn" data-step="${i + 1}" aria-pressed="${i === 2}"><span>${t}</span></button><p>${d}</p></div>`).join('')}
+    </div>
+    <div class="demo" role="group" aria-label="Sample website for a made-up perfume house">
+      <div class="demo-stage" data-src="${root}assets/js/scent.js" aria-hidden="true"></div>
+      <div class="demo-top"><span class="demo-logo"><b class="d-plain">Perfume Shop</b><b class="d-brand">Noctelle</b></span><span class="demo-tag">Sample site</span></div>
+      <p class="demo-hint" aria-hidden="true">Drag to turn</p>
+      <form class="demo-tool" aria-label="Design your bottle">
+        <p class="demo-title">Make it yours</p>
+        <div class="demo-scents" role="group" aria-label="Scent">${SCENTS.map(([n, d], i) => `<button type="button" data-mood="${i}" aria-pressed="${!i}"><b>${n}</b><span>${d}</span></button>`).join('')}</div>
+        <label for="engrave">Engrave a name</label>
+        <input id="engrave" type="text" maxlength="12" placeholder="Up to 12 letters" autocomplete="off" spellcheck="false">
+        <button type="submit" class="demo-send"><span>Order this bottle</span><strong aria-live="polite">$148</strong></button>
+      </form>
+    </div>
+    <a class="pack-go" href="#contact">Ask about this <span aria-hidden="true">→</span></a>
+  </section>`;
 // One name per project, shared by its home card and its page's first picture (page transitions).
 const vtName = (slug) => 'work-' + slug.replace(/[^a-z0-9]+/gi, '-').replace(/-+$/, '');
 const workData = (slug) => JSON.parse(readFileSync(`content/works/${slug}.json`));
@@ -65,6 +91,8 @@ function buildHome() {
       <div class="mw-preview" aria-hidden="true">${works.filter((w) => !w.featured).map((w, i) => img(root, w.cover, { sizes: '320px', cls: 'mw-pic', style: `--i:${i}` }).replace('<img ', `<img data-preview="${i}" `)).join('')}</div>
     </div>
   </section>
+
+  ${offer(root)}
 
   <section class="reviews">
     <h2 class="h2">Client Reviews</h2>
