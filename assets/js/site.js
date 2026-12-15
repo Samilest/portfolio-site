@@ -181,51 +181,41 @@
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   if (nav) nav.addEventListener('focusin', () => nav.classList.remove('away'));
 
-  // 8. Website packs: the choice changes one sample site. Its 3D bottle loads only when the section is near.
+  // 8. Website packs: the small sample site follows the pack under the mouse (or tapped, or focused).
   const offer = document.querySelector('.offer');
   if (offer) {
-    const stage = offer.querySelector('.demo-stage'), tool = offer.querySelector('.demo-tool'), name = offer.querySelector('#engrave');
-    const packs = [...offer.querySelectorAll('.pack-btn')], scents = [...offer.querySelectorAll('.demo-scents button')];
-    const order = tool.querySelector('.demo-send span'), price = tool.querySelector('.demo-send strong');
-    let bottle = null, timers = [], step = 3;
+    const packs = [...offer.querySelectorAll('.pack-btn')], mini = offer.querySelector('.mini'), tilt = offer.querySelector('.mini-tilt');
+    let step = 1, timers = [], picking = 0, touched = false;
     const go = (n) => {
-      step = n; offer.dataset.step = n; tool.inert = n !== 3;
+      if (n === step) return;
+      step = n; offer.dataset.step = n; offer.dataset.mood = 0; clearInterval(picking);
       packs.forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.step === n)));
-      if (bottle) bottle.step(n);
+      // The tool in use: three scents tried, then back to the first. It stops there.
+      if (n === 3 && !still) { let i = 0; picking = setInterval(() => { offer.dataset.mood = ++i % 3; if (i === 3) clearInterval(picking); }, 1500); }
     };
-    const choose = (n) => { (timers || []).forEach(clearTimeout); timers = null; go(n); };
-    packs.forEach((b) => b.addEventListener('click', () => choose(+b.dataset.step)));
-    scents.forEach((b, i) => b.addEventListener('click', () => {
-      scents.forEach((m) => m.setAttribute('aria-pressed', String(m === b)));
-      offer.dataset.mood = i; order.textContent = 'Order this bottle';
-      if (bottle) bottle.mood(i);
-    }));
-    name.addEventListener('input', () => {
-      const v = name.value.trim(); price.textContent = v ? '$160' : '$148'; order.textContent = 'Order this bottle';
-      if (bottle) bottle.engrave(v);
+    const choose = (n) => { touched = true; timers.forEach(clearTimeout); go(n); };
+    packs.forEach((b) => {
+      const n = +b.dataset.step;
+      b.addEventListener('click', () => choose(n)); b.addEventListener('focus', () => choose(n));
+      b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') choose(n); });
     });
-    tool.addEventListener('submit', (e) => { e.preventDefault(); order.textContent = 'This order would reach you'; });
+    if (!still) mini.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const r = mini.getBoundingClientRect();
+      tilt.style.transform = 'rotateY(' + ((e.clientX - r.left) / r.width - 0.5) * 9 + 'deg) rotateX(' + (0.5 - (e.clientY - r.top) / r.height) * 7 + 'deg)';
+    });
+    mini.addEventListener('pointerleave', () => { tilt.style.transform = ''; });
     offer.querySelector('.pack-go').addEventListener('click', () => {
       const msg = document.querySelector('.contact textarea');
       if (msg && (!msg.value || msg.value.startsWith('I’m interested in: '))) msg.value = 'I’m interested in: ' + packs[step - 1].textContent + '.\n';
     });
-    if (!still) go(1);
-    if ('IntersectionObserver' in window) {
-      let near = false;
-      // Seen for the first time with the bottle ready: website, then brand, then tool. Once.
-      const play = () => { if (!still && near && bottle && timers && !timers.length) timers = [setTimeout(() => go(2), 1800), setTimeout(() => go(3), 4600)]; };
-      const load = new IntersectionObserver((es) => {
+    // Seen for the first time and not touched: walk through the three once.
+    if (!still && 'IntersectionObserver' in window) {
+      const seen = new IntersectionObserver((es) => {
         if (!es.some((e) => e.isIntersecting)) return;
-        load.disconnect();
-        import(new URL(stage.dataset.src, document.baseURI)).then(({ mount }) => {
-          bottle = mount(stage, { still, onready: () => offer.classList.add('ready') });
-          const s = step; bottle.step(s); bottle.mood(+offer.dataset.mood); bottle.engrave(name.value.trim());
-          new IntersectionObserver((v) => bottle.visible(v[v.length - 1].isIntersecting)).observe(stage);
-          play();
-        }).catch(() => offer.classList.add('flat')); // no 3D here: the picture stays
-      }, { rootMargin: '900px 0px' });
-      load.observe(stage);
-      new IntersectionObserver((v) => { near = v[v.length - 1].isIntersecting; play(); }, { threshold: 0.45 }).observe(stage);
+        seen.disconnect(); if (!touched) timers = [setTimeout(() => go(2), 1600), setTimeout(() => go(3), 3800)];
+      }, { threshold: 0.6 });
+      seen.observe(mini);
     }
   }
 })();

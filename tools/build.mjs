@@ -21,25 +21,26 @@ const PACKS = [
   ['Website + Brand', 'Logo, look and website, made together so they feel like one company.'],
   ['Website + Smart Tool', 'Your site does something useful: shows your product in 3D, gives a price, or helps people choose.'],
 ];
-const SCENTS = [['Ember', 'Blood orange, amber, smoke'], ['Midnight', 'Iris, cold air, musk'], ['Garden', 'Fig leaf, moss, rain']];
-const offer = (root) => `<section class="offer" id="websites" data-step="3" data-mood="0">
-    <div class="offer-head"><h2 class="h2">Websites that<br>do a job</h2><p class="offer-intro">Designed around your brand.<br>Built to bring you work.</p></div>
-    <div class="offer-packs">${PACKS.map(([t, d], i) => `
-      <div class="pack"><button type="button" class="pack-btn" data-step="${i + 1}" aria-pressed="${i === 2}"><span>${t}</span></button><p>${d}</p></div>`).join('')}
+// A small sample site beside the packs: plain, then branded, then with a tool. It follows the pack under the mouse.
+const offer = (root) => `<section class="offer" id="websites" data-step="1" data-mood="0">
+    <div class="offer-text">
+      <h2 class="h2">Websites that<br>do a job</h2>
+      <div class="offer-packs">${PACKS.map(([t, d], i) => `
+        <div class="pack"><button type="button" class="pack-btn" data-step="${i + 1}" aria-pressed="${!i}"><span>${t}</span></button><p>${d}</p></div>`).join('')}
+      </div>
+      <a class="pack-go" href="#contact">Ask about this <span aria-hidden="true">→</span></a>
     </div>
-    <div class="demo" role="group" aria-label="Sample website for a made-up perfume house">
-      <div class="demo-stage" data-src="${root}assets/js/scent.js" aria-hidden="true"></div>
-      <div class="demo-top"><span class="demo-logo"><b class="d-plain">Perfume Shop</b><b class="d-brand">Noctelle</b></span><span class="demo-tag">Sample site</span></div>
-      <p class="demo-hint" aria-hidden="true">Drag to turn</p>
-      <form class="demo-tool" aria-label="Design your bottle">
-        <p class="demo-title">Make it yours</p>
-        <div class="demo-scents" role="group" aria-label="Scent">${SCENTS.map(([n, d], i) => `<button type="button" data-mood="${i}" aria-pressed="${!i}"><b>${n}</b><span>${d}</span></button>`).join('')}</div>
-        <label for="engrave">Engrave a name</label>
-        <input id="engrave" type="text" maxlength="12" placeholder="Up to 12 letters" autocomplete="off" spellcheck="false">
-        <button type="submit" class="demo-send"><span>Order this bottle</span><strong aria-live="polite">$148</strong></button>
-      </form>
+    <div class="mini" aria-hidden="true">
+      <div class="mini-tilt">
+        <div class="mini-win">
+          <div class="mini-bar"><i></i><i></i><i></i><span><b class="d-plain">Perfume Shop</b><b class="d-brand">Noctelle</b></span></div>
+          <div class="mini-page">${['plain', 'ember', 'midnight', 'garden'].map((n) => `<img class="mini-${n}" src="${root}assets/img/scent-${n}.webp" width="1080" height="720" alt="" loading="lazy" decoding="async">`).join('')}</div>
+        </div>
+        <div class="mini-brand"><b>N</b><span>Aa</span><i></i><i></i><i></i></div>
+        <div class="mini-tool"><span class="mini-dots"><i></i><i></i><i></i></span><span class="mini-buy">Order <b>$148</b></span>
+          <svg class="mini-hand" viewBox="0 0 24 24" width="24" height="24"><path d="M5 2.5v17l4.6-4.3 3 6.6 3-1.3-3-6.5h6.3z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+      </div>
     </div>
-    <a class="pack-go" href="#contact">Ask about this <span aria-hidden="true">→</span></a>
   </section>`;
 // One name per project, shared by its home card and its page's first picture (page transitions).
 const vtName = (slug) => 'work-' + slug.replace(/[^a-z0-9]+/gi, '-').replace(/-+$/, '');

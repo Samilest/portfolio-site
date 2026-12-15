@@ -1,4 +1,4 @@
-// The sample site's 3D perfume bottle. Built to assets/js/scent.js by tools/scent/build.mjs.
+// The sample site's 3D perfume bottle, kept as the source of its pictures (tools/scent/stills.mjs). Not shipped live: it made the page slow.
 // mount(host, opts) -> { step(n), mood(i), engrave(text), visible(bool) }
 import * as THREE from './three.module.js';
 
