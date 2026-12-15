@@ -17,29 +17,35 @@ const letters = (word) => [...word].map((c, i) => `<span class="ch" style="--i:$
 
 // Website packs: three choices drive one sample site (a made-up perfume house) with a real 3D bottle.
 const PACKS = [
-  ['Website', 'Custom design, fast, and yours to keep. No monthly website-builder fee.'],
-  ['Website + Brand', 'Logo, look and website, made together so they feel like one company.'],
-  ['Website + Smart Tool', 'Your site does something useful: shows your product in 3D, gives a price, or helps people choose.'],
+  ['Website', 'You have a brand. You need a site that does it justice.', ['Custom design for phone and desktop', 'Built, tested and put online', 'Contact form straight to your inbox', 'Yours to keep, no builder fee']],
+  ['Brand + Website', 'You are starting out, or ready for a new look.', ['Everything in Website', 'Logo, colours and fonts', 'Business card and packaging look', 'Brand guide your team can follow']],
+  ['Brand + Website + AI', 'You want the site to help customers, not just show things.', ['Everything in Brand + Website', 'AI assistant that knows your business', 'Answers, recommends, passes you the lead', 'AI product pictures in your style']],
 ];
-// A small sample site beside the packs: plain, then branded, then with a tool. It follows the pack under the mouse.
-const offer = (root) => `<section class="offer" id="websites" data-step="1" data-mood="0">
-    <div class="offer-text">
-      <h2 class="h2">Websites that<br>do a job</h2>
-      <div class="offer-packs">${PACKS.map(([t, d], i) => `
-        <div class="pack"><button type="button" class="pack-btn" data-step="${i + 1}" aria-pressed="${!i}"><span>${t}</span></button><p>${d}</p></div>`).join('')}
-      </div>
-      <a class="pack-go" href="#contact">Ask about this <span aria-hidden="true">→</span></a>
-    </div>
-    <div class="mini" aria-hidden="true">
-      <div class="mini-tilt">
-        <div class="mini-win">
-          <div class="mini-bar"><i></i><i></i><i></i><span><b class="d-plain">Perfume Shop</b><b class="d-brand">Noctelle</b></span></div>
-          <div class="mini-page">${['plain', 'ember', 'midnight', 'garden'].map((n) => `<img class="mini-${n}" src="${root}assets/img/scent-${n}.webp" width="1080" height="720" alt="" loading="lazy" decoding="async">`).join('')}</div>
+const still = (root, n, cls = '') => `<img class="${cls}" src="${root}assets/img/scent-${n}.webp" width="1080" height="720" alt="" loading="lazy" decoding="async">`;
+// One made-up perfume house, taken further by each pack: its site, its brand, its AI assistant.
+const SHOWS = [
+  (r) => `<div class="s-win"><div class="s-bar"><i></i><i></i><i></i></div><div class="s-view"><div class="s-page">${still(r, 'plain')}
+            <p class="s-h">Three scents.<br>Made slowly.</p><div class="s-row">${still(r, 'ember')}${still(r, 'midnight')}${still(r, 'garden')}</div></div></div></div>
+          <div class="s-phone"><div class="s-page">${still(r, 'plain')}<p class="s-h">Three scents.</p>${still(r, 'midnight')}</div></div>`,
+  (r) => `<div class="b-tile b-mark"><b>N</b></div><div class="b-tile b-pic">${still(r, 'ember')}</div>
+          <div class="b-tile b-type"><b>Aa</b></div><div class="b-tile b-card"><span>NOCTELLE</span></div><div class="b-tile b-cols"><i></i><i></i><i></i><i></i></div>`,
+  (r) => `<div class="a-bg">${still(r, 'midnight', 'on')}${still(r, 'ember')}${still(r, 'garden')}</div>
+          <div class="a-chat"><p class="a-q"><span>Something cool, for a rainy night</span></p><p class="a-wait"><i></i><i></i><i></i></p><p class="a-a"><em>Noctelle AI</em><b>Midnight</b><span>Iris, cold air and musk.</span></p></div>`,
+];
+const offer = (root) => `<section class="offer" id="websites">
+    <div class="offer-head"><h2 class="h2">Three packs,<br>one designer</h2><p class="offer-intro">Brand, website and AI, made together.<br>Choose how far you want to go.</p></div>
+    <div class="packs">${PACKS.map(([t, who, list], i) => `
+      <article class="pack pack-${i + 1}">
+        <div class="pack-show" aria-hidden="true">
+          ${SHOWS[i](root)}
         </div>
-        <div class="mini-brand"><b>N</b><span>Aa</span><i></i><i></i><i></i></div>
-        <div class="mini-tool"><span class="mini-dots"><i></i><i></i><i></i></span><span class="mini-buy">Order <b>$148</b></span>
-          <svg class="mini-hand" viewBox="0 0 24 24" width="24" height="24"><path d="M5 2.5v17l4.6-4.3 3 6.6 3-1.3-3-6.5h6.3z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
-      </div>
+        <div class="pack-text">
+          <h3>${t}</h3>
+          <p>${who}</p>
+          <ul>${list.map((l, k) => `<li${i && !k ? ' class="all"' : ''}>${l}</li>`).join('')}</ul>
+          <a class="pack-go" href="#contact" data-pack="${t}" aria-label="Get a price: ${t}">Get a price <span aria-hidden="true">→</span></a>
+        </div>
+      </article>`).join('')}
     </div>
   </section>`;
 // One name per project, shared by its home card and its page's first picture (page transitions).

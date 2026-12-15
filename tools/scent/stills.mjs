@@ -15,8 +15,9 @@ try {
   await cdp.send('Page.enable'); await cdp.send('Runtime.enable');
   await cdp.send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: 1, mobile: false });
   await cdp.send('Page.navigate', { url: `http://localhost:${PORT}/` }); await sleep(2000);
-  await cdp.evaluate(`(async()=>{const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;background:#000';document.body.append(d);document.documentElement.style.overflow='hidden';const {mount}=await import('/tools/scent/scene.js');window.__b=mount(d,{still:false});__b.visible(true)})()`);
+  await cdp.evaluate(`(async()=>{const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;background:#000';document.body.append(d);document.documentElement.style.overflow='hidden';const {mount}=await import('/tools/scent/scene.js');window.__m=(word)=>{window.__b&&__b.visible(false);d.innerHTML='';window.__b=mount(d,{bigWord:word});__b.visible(true)};__m(true)})()`);
   for (const [name, step, mood] of [['plain', 1, 0], ['ember', 2, 0], ['midnight', 2, 1], ['garden', 2, 2]]) {
+    if (name === 'ember') await cdp.evaluate('__m(false)'); // the brand pictures carry no big word: they are cropped small
     await cdp.evaluate(`__b.step(${step});__b.mood(${mood})`); await sleep(4000);
     const { data } = await cdp.send('Page.captureScreenshot', { format: 'png' }), png = join(dir, name + '.png');
     writeFileSync(png, Buffer.from(data, 'base64'));

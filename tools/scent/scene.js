@@ -31,7 +31,7 @@ function studio(renderer) {
   return t;
 }
 
-export function mount(host, { still = false, onready } = {}) {
+export function mount(host, { still = false, bigWord = true, onready } = {}) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
@@ -58,7 +58,7 @@ export function mount(host, { still = false, onready } = {}) {
         vec2 uv = vec2((p.x-wx)/span + .5, (p.y-.55)/(span*.25) + .5);
         float inside = step(0.,uv.x)*step(uv.x,1.)*step(0.,uv.y)*step(uv.y,1.);
         float k = mix(texture2D(w1,uv).r, texture2D(w2,uv).r, mixW)*inside;
-        c = mix(c, ty, k*.92); c += (n(gl_FragCoord.xy)-.5)/190.;
+        c = mix(c, ty, k*.92*${bigWord ? '1.' : '0.'}); c += (n(gl_FragCoord.xy)-.5)/190.;
         gl_FragColor = vec4(c,1.); 
         #include <colorspace_fragment>
       }` }));

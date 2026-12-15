@@ -181,41 +181,51 @@
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   if (nav) nav.addEventListener('focusin', () => nav.classList.remove('away'));
 
-  // 8. Website packs: the small sample site follows the pack under the mouse (or tapped, or focused).
+  // 8. Packs: each one's picture comes alive under the mouse, or when it is in view on a touch screen.
   const offer = document.querySelector('.offer');
   if (offer) {
-    const packs = [...offer.querySelectorAll('.pack-btn')], mini = offer.querySelector('.mini'), tilt = offer.querySelector('.mini-tilt');
-    let step = 1, timers = [], picking = 0, touched = false;
-    const go = (n) => {
-      if (n === step) return;
-      step = n; offer.dataset.step = n; offer.dataset.mood = 0; clearInterval(picking);
-      packs.forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.step === n)));
-      // The tool in use: three scents tried, then back to the first. It stops there.
-      if (n === 3 && !still) { let i = 0; picking = setInterval(() => { offer.dataset.mood = ++i % 3; if (i === 3) clearInterval(picking); }, 1500); }
-    };
-    const choose = (n) => { touched = true; timers.forEach(clearTimeout); go(n); };
-    packs.forEach((b) => {
-      const n = +b.dataset.step;
-      b.addEventListener('click', () => choose(n)); b.addEventListener('focus', () => choose(n));
-      b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') choose(n); });
-    });
-    if (!still) mini.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      const r = mini.getBoundingClientRect();
-      tilt.style.transform = 'rotateY(' + ((e.clientX - r.left) / r.width - 0.5) * 9 + 'deg) rotateX(' + (0.5 - (e.clientY - r.top) / r.height) * 7 + 'deg)';
-    });
-    mini.addEventListener('pointerleave', () => { tilt.style.transform = ''; });
-    offer.querySelector('.pack-go').addEventListener('click', () => {
+    offer.querySelectorAll('.pack-go').forEach((a) => a.addEventListener('click', () => {
       const msg = document.querySelector('.contact textarea');
-      if (msg && (!msg.value || msg.value.startsWith('I’m interested in: '))) msg.value = 'I’m interested in: ' + packs[step - 1].textContent + '.\n';
-    });
-    // Seen for the first time and not touched: walk through the three once.
-    if (!still && 'IntersectionObserver' in window) {
-      const seen = new IntersectionObserver((es) => {
-        if (!es.some((e) => e.isIntersecting)) return;
-        seen.disconnect(); if (!touched) timers = [setTimeout(() => go(2), 1600), setTimeout(() => go(3), 3800)];
-      }, { threshold: 0.6 });
-      seen.observe(mini);
+      if (msg && (!msg.value || msg.value.startsWith('I’m interested in: '))) msg.value = 'I’m interested in: ' + a.dataset.pack + '.\n';
+    }));
+    const cards = [...offer.querySelectorAll('.pack')], chat = offer.querySelector('.a-chat');
+    const q = chat.querySelector('.a-q span'), name = chat.querySelector('.a-a b'), note = chat.querySelector('.a-a span'), scenes = [...offer.querySelectorAll('.a-bg img')];
+    const TALK = [
+      ['Something cool, for a rainy night', 'Midnight', 'Iris, cold air and musk.'],
+      ['A warm one for winter evenings', 'Ember', 'Blood orange and smoke.'],
+      ['A gift for someone who loves gardens', 'Garden', 'Fig leaf, moss and rain.'],
+    ];
+    let at = 0, run = 0;
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    // A customer asks, the assistant thinks, the site answers with the right bottle. Goes on while the pack is active.
+    const talk = async () => {
+      const me = ++run, on = () => me === run;
+      while (on()) {
+        at = (at + 1) % TALK.length;
+        const [ask, title, why] = TALK[at];
+        chat.className = 'a-chat asking'; q.textContent = ''; await wait(350);
+        for (let i = 1; i <= ask.length && on(); i++) { q.textContent = ask.slice(0, i); await wait(28); }
+        if (!on()) break;
+        chat.className = 'a-chat thinking'; await wait(1000); if (!on()) break;
+        name.textContent = title; note.textContent = why; scenes.forEach((m, i) => m.classList.toggle('on', i === at)); chat.className = 'a-chat'; await wait(3000);
+      }
+      if (me === run || !offer.querySelector('.pack-3.live')) settle();
+    };
+    const settle = () => { const [ask, title, why] = TALK[at]; q.textContent = ask; name.textContent = title; note.textContent = why; scenes.forEach((m, i) => m.classList.toggle('on', i === at)); chat.className = 'a-chat'; };
+    const live = (card, yes) => {
+      if (card.classList.contains('live') === yes) return;
+      card.classList.toggle('live', yes);
+      if (card.classList.contains('pack-3')) { if (yes) talk(); else { run++; settle(); } }
+    };
+    if (!still) {
+      if (matchMedia('(hover: hover)').matches) cards.forEach((c) => {
+        c.addEventListener('pointerenter', () => live(c, true)); c.addEventListener('pointerleave', () => live(c, false));
+        c.addEventListener('focusin', () => live(c, true)); c.addEventListener('focusout', () => live(c, false));
+      });
+      else if ('IntersectionObserver' in window) {
+        const seen = new IntersectionObserver((es) => es.forEach((e) => live(e.target.closest('.pack'), e.isIntersecting)), { threshold: 0.7 });
+        cards.forEach((c) => seen.observe(c.querySelector('.pack-show')));
+      }
     }
   }
 })();
