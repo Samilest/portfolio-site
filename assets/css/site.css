@@ -874,3 +874,68 @@ body, .body, .small, .work-cat, .review figcaption, .chip { letter-spacing: -0.0
 .field-pack input:checked + span { border-color: #fff; background: #fff; color: #111; }
 .field-pack input:focus-visible + span { outline: 2px solid #fff; outline-offset: 3px; }
 @media (max-width: 809.98px) { .field-pack div { display: grid; } }
+
+/* ---------- Whole-site review (2026-12-22) ---------- */
+/* Project gallery: pairs share one height (each width follows the picture's shape); phones stack. */
+.g-pair { display: grid; gap: 12px; }
+@media (min-width: 810px) {
+  .g-pair { display: flex; gap: 20px; }
+  .g-pair .media { flex: var(--r) 1 0; width: auto; min-width: 0; }
+}
+
+/* One button language on every page: red leads, the outline follows. */
+.more-page .btn:not(.btn-quiet), .not-found .btn:not(.btn-quiet) { background: none; padding: 0; }
+.more-page .btn:not(.btn-quiet) .btn-face, .not-found .btn:not(.btn-quiet) .btn-face { padding: 0; background: none; }
+.more-page .btn:not(.btn-quiet) .btn-face > span, .not-found .btn:not(.btn-quiet) .btn-face > span { padding: 23px 33px; background: var(--red); color: #fff; }
+.more-page .btn:not(.btn-quiet):hover .btn-face > span, .not-found .btn:not(.btn-quiet):hover .btn-face > span { background: #fff; color: #000; }
+
+/* Motion and photography: closer together, and photographs in their own proportions. */
+.motion .h2 { margin-top: 56px; }
+.motion .body { margin-top: 24px; }
+.motion .center { margin-top: 40px; }
+.motion-video { margin-top: 72px; }
+.photos { padding-top: 160px; }
+.photos-grid { gap: 20px; }
+.photos-grid img { height: auto; aspect-ratio: 3 / 2; }
+@media (min-width: 810px) { .photos-grid { grid-template-columns: 1fr 1fr; } }
+
+/* The missing-page message fills the screen, so the footer sits at the bottom. */
+.not-found { min-height: calc(100vh - 218px); }
+
+/* A company and its hours stay on one line. */
+@media (min-width: 1420px) {
+  .about-detail { column-gap: 40px; }
+  .exp-list li { grid-template-columns: minmax(0, 1fr) 229px 229px; column-gap: 12px; }
+  .exp-co { font-size: 16px; }
+}
+
+/* Small links are easier to hit: a wider invisible area, the same look. */
+.nav-logo, .nav-links a, .foot-logo, .foot-links a, .contact-social a, .review-co, .review-go, .nb-prev { position: relative; }
+.nav-logo::after, .nav-links a::before, .foot-logo::after, .foot-links a::after, .contact-social a::after, .review-co::before, .nb-prev::after { content: ""; position: absolute; inset: -11px -8px; }
+.nav-links a::before { inset: -11px 0; }
+.review-go::before { content: ""; position: absolute; inset: -6px -8px -16px; }
+.review-co::before { inset: -16px -8px -4px; }
+.nb-prev { margin-bottom: 12px; }
+
+@media (max-width: 809.98px) {
+  .nav-links { gap: 0; }
+  .work-cat { font-size: 14px; }
+  .photos { padding-top: 100px; }
+  .photos-grid { margin: 40px 0; gap: 12px; }
+  .motion-video { margin-top: 48px; }
+  .motion .h2 { font-size: min(42px, 11.2vw); }
+  .field-pack div { grid-template-columns: 1fr 1fr; }
+  .field-pack span { padding: 13px 12px; font-size: 15px; white-space: nowrap; }
+  .not-found { min-height: calc(100vh - 246px); padding-top: 100px; }
+}
+/* Narrow phones: the logo keeps its shape beside four links, and the name fits. */
+.nav-logo { flex: none; }
+@media (max-width: 389.98px) {
+  .nav-links a { font-size: 14px; padding: 4px; }
+  .hero .hero-name { font-size: 22vw; }
+}
+@media (max-width: 345.98px) {
+  .nav { padding: 0 16px; }
+  .nav-logo img { width: 48px; height: 20px; }
+  .nav-links a { padding: 4px 3px; }
+}

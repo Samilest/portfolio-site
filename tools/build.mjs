@@ -154,9 +154,9 @@ function buildMore() {
 <main id="main" class="more-page">
   <section class="motion" id="motion">
     <div class="motion-gif">${video(root, h.motion.loop)}</div>
-    <h2 class="h2">${per(h.motion.title)}</h2>
-    <p class="body">${per(h.motion.text)}</p>
-    <div class="center">${button('#contact', 'Contact Me')}</div>
+    <h1 class="h2">${esc(h.motion.title.desktop)}</h1>
+    <p class="body">${esc(h.motion.text.desktop)}</p>
+    <div class="center">${button('#contact', 'Start a Project')}</div>
     <div class="motion-video">${video(root, h.motion.video)}</div>
   </section>
 
@@ -166,7 +166,7 @@ function buildMore() {
     <div class="photos-grid">
       ${h.photography.images.map((id) => img(root, id, { sizes: '(max-width: 809px) 100vw, 50vw' })).join('\n      ')}
     </div>
-    <div class="center">${button(L.behancePhoto, 'View More', { ext: true })}</div>
+    <div class="center">${button(L.behancePhoto, 'More on Behance ↗', { ext: true, quiet: true })}</div>
   </section>
   ${contact(root, h.contactIntro)}
 </main>
@@ -195,7 +195,7 @@ if (existsSync('tools/build-works.mjs')) await import('./build-works.mjs');
   <div>${button('/', 'Back to home')}</div>
 </main>
 ${footer(root)}`;
-  write('404.html', page({ root, title: 'Page not found - SAMAN NOORAIE', description: '', og: site.og, canonical: '/404', body, cls: 'nf' }));
+  write('404.html', page({ root, title: 'Page not found - SAMAN NOORAIE', description: 'This page does not exist or has moved.', og: site.og, canonical: '/404', body, cls: 'nf' }));
 }
 
 // sitemap.xml and robots.txt, same pages as the Framer sitemap.

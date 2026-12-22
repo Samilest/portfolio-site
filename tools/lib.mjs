@@ -41,6 +41,7 @@ export function header(root) {
   <a class="nav-logo" href="${root}" aria-label="Home">${img(root, site.logo, { alt: 'Logo', sizes: '80px', eager: true })}</a>
   <nav class="nav-links" aria-label="Main">
     <a href="${root}#works" data-section="works">${roll('Works')}</a>
+    <a href="${root}#websites" data-section="websites">${roll('Packs')}</a>
     <a href="${root}#about" data-section="about">${roll('About')}</a>
     <a href="${root}#contact" data-section="contact">${roll('Contact')}</a>
     <a class="nav-resume" href="${esc(L.resume)}" target="_blank" rel="noopener">${roll('Resume ↗')}</a>
