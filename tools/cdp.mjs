@@ -19,7 +19,7 @@ export const CHROME = process.env.CHROME || [
 export async function launch(chrome = CHROME, PORT = 9333) {
   const profile = mkdtempSync(join(tmpdir(), 'corpus3d-'));
   const child = spawn(chrome, [
-    '--headless=new', '--disable-gpu', `--remote-debugging-port=${PORT}`,
+    '--headless=new', ...(process.env.GPU ? [] : ['--disable-gpu']), `--remote-debugging-port=${PORT}`,
     `--user-data-dir=${profile}`, '--allow-file-access-from-files',
     '--no-first-run', '--no-default-browser-check', 'about:blank',
   ], { stdio: 'ignore' });

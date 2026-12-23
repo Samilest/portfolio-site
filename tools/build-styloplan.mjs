@@ -5,13 +5,13 @@ const APP = 'https://styloplan.com';
 const pic = (root, name, wide, w, h, alt, sizes) => `<img src="${root}assets/img/${name}-${wide / 2}.webp" srcset="${root}assets/img/${name}-${wide / 2}.webp ${wide / 2}w, ${root}assets/img/${name}-${wide}.webp ${wide}w" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
 const HOUSE = 'The same floor plan as a 3D house: walls, windows, doors and garage';
 
-const CANVAS = '<canvas role="img" aria-label="An architect’s floor plan turns into a branded picture, then its walls rise into a 3D house with lit windows"></canvas>';
+const LAYERS = '<div class="sp-hold" aria-hidden="true"></div>', FILM = `<canvas class="sp-film" role="img" aria-label="An architect’s floor plan turns into a branded picture, then its walls rise into a 3D house with lit windows"></canvas>${LAYERS}`;
 const poster = (root) => `<div class="sp-poster">${pic(root, 'sp-still-day', 2560, 2560, 1382, HOUSE, '(max-width: 809px) 100vw, 1360px')}</div>`;
 
 // Home page: one screen that plays by itself.
 export const styloplanSection = (root) => `<section class="sp sp-brief" id="styloplan" aria-label="StyloPlan, my own product">
   <div class="sp-stage">
-    ${CANVAS}
+    ${FILM}
     <div class="sp-say"><h2><span>Can you picture living here?</span> <span>Now you can.</span></h2>
       <p>StyloPlan turns an architect’s drawing into a picture buyers can read, then into a 3D home. It is my own product: I designed it and built it with AI.</p>
       <div class="sp-go"><a href="${root}styloplan/">See how I built it →</a><a href="${APP}" target="_blank" rel="noopener">Open StyloPlan ↗</a></div></div>
@@ -23,7 +23,7 @@ export const styloplanSection = (root) => `<section class="sp sp-brief" id="styl
 // Story page: the whole change, played by scrolling.
 const sceneSection = (root) => `<section class="sp" aria-label="From drawing to 3D home">
   <div class="sp-stage">
-    ${CANVAS}
+    ${FILM}
     <div class="sp-step top on"><h2>Can you picture living here?</h2><p>Many new homes are sold from a drawing like this one. It is correct, and hard to read.</p></div>
     ${poster(root)}
     <div class="sp-step"><h3>Same plan, made to be read.</h3><p>AI reads the drawing. A person checks every room and every size. Then code draws it in the builder’s own brand.</p></div>

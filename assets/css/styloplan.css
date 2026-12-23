@@ -7,8 +7,11 @@
 .sp.live { position: relative; height: 440vh; }
 .sp { background: #f5f1e8; color: #1d1b17; font-family: var(--body); }
 .live .sp-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--bg, #f5f1e8); }
-.live canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
-.sp.can-turn canvas { cursor: grab; } .sp.can-turn canvas:active { cursor: grabbing; }
+.live .sp-film, .live .sp-turn { position: absolute; left: var(--x); top: var(--y); width: var(--w); aspect-ratio: 1000 / 720; transform: translate(-50%, -50%); pointer-events: none; }
+.live[data-film=phone] .sp-film, .live[data-film=phone] .sp-turn, .live .sp-turn.in-story { aspect-ratio: 720 / 640; } .live[data-film=story] .sp-film { aspect-ratio: 390 / 600; }
+.live .sp-turn { opacity: 0; } .live.turning .sp-turn { opacity: 1; } .live.turning .sp-film { opacity: 0; } .live .sp-turn.in-story { width: calc(var(--w) * 1.08); }
+.sp-hold { position: absolute; inset: 0; touch-action: pan-y; }
+.sp.can-turn .sp-hold { cursor: grab; } .sp.can-turn .sp-hold:active { cursor: grabbing; }
 .live .sp-step { position: absolute; left: 20px; bottom: 56px; width: 370px; opacity: 0; transform: translateY(16px); visibility: hidden; transition: opacity .45s var(--ease), transform .6s var(--ease), visibility 0s .45s; }
 .live .sp-step.on { opacity: 1; transform: none; visibility: visible; transition-delay: .08s, .08s, 0s; }
 .live .sp-step h2, .live .sp-step h3 { margin: 0; font-family: var(--display); font-weight: 500; font-size: 46px; line-height: 1.02; letter-spacing: -.045em; text-transform: none; text-wrap: balance; }
@@ -31,7 +34,7 @@
 }
 /* The still version: no WebGL, or the visitor asked for less motion. */
 .live .sp-poster { display: none; }
-.sp:not(.live) canvas, .sp:not(.live) .sp-hint { display: none; }
+.sp:not(.live) .sp-film, .sp:not(.live) .sp-hold, .sp:not(.live) .sp-hint { display: none; }
 .sp:not(.live) .sp-stage { max-width: 1920px; margin: 0 auto; padding: 100px 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
 .sp:not(.live) .sp-poster, .sp:not(.live) .top, .sp:not(.live) .last { grid-column: 1 / -1; }
 .sp-poster img { display: block; width: 100%; height: auto; }
