@@ -1,4 +1,6 @@
-// StyloPlan scene (home page): plain WebGL, no library, drawn only when something moves.
+// StyloPlan scene: plain WebGL, no library, drawn only when something moves.
+// On the home page (.sp-brief) it plays once by itself when it comes into view; on the story
+// page the visitor plays it by scrolling.
 // The plan's own three pictures lie on the floor; walls, windows and doors rise from the
 // same lines (measured by tools/styloplan/geom.py). Without WebGL, or when the visitor
 // asks for less motion, the section stays a normal still section.
@@ -16,6 +18,7 @@
   // The plan pictures are 2732 x 2048; only the newer context can shrink that shape cleanly.
   const full = !!window.WebGL2RenderingContext, gl = cv.getContext(full ? 'webgl2' : 'webgl', opt); if (!gl) { root.classList.remove('live'); return; }
   cv.addEventListener('webglcontextlost', () => root.classList.remove('live'));
+  const brief = root.classList.contains('sp-brief'), LONG = 7000; let seen = false, play = false;
   const HW = 1535 / 2048, CX = .5, CY = .344;
   const wins = geom.open.filter((o) => o[4] < 2 && o[4] !== 3), NW = wins.length;
   const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, 35713)) throw gl.getShaderInfoLog(o); return o; };
@@ -84,31 +87,36 @@
     else gl.texImage2D(3553, 0, 6408, 6408, 5121, im);
     im.close(); on(); gl.generateMipmap(3553); gl.texParameteri(3553, 10241, 9987); gl.texParameteri(3553, 10242, 33071); gl.texParameteri(3553, 10243, 33071); if (ext) gl.texParameterf(3553, ext.TEXTURE_MAX_ANISOTROPY_EXT, 4);
     gl.activeTexture(33984 + i); gl.bindTexture(3553, tex); gl.deleteTexture(stand[i]); ask(); await frame(); };
-  (async () => { for (const [i, s] of src.entries()) await load(s, i).catch(() => {}); calm = performance.now() + 700; })();
+  (async () => { for (const [i, s] of src.entries()) await load(s, i).catch(() => {}); calm = performance.now() + 700; begin(); })();
+  const begin = () => { if (brief && seen && calm < Infinity && !play) { play = true; last = performance.now(); ask(); } };
+  if (brief) { const io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { io.disconnect(); seen = true; begin(); } }, { threshold: .5 }); io.observe(root); }
   const cl = (x) => Math.min(1, Math.max(0, x)), ss = (a, b, x) => { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x); }, mix = (a, b, t) => a + (b - a) * t;
   let W, H, D, Q = 1, slow = 0, p = 0, goal = 0, spin = 0, spinGoal = 0, raf = 0, last = 0, was = '', bgWas = '', rest = false, idle = 0;
-  const size = () => { W = stage.clientWidth; H = stage.clientHeight; fit(); read(); };
+  // On a phone the house stands right under the words, however many lines they take.
+  const say = brief && root.querySelector('.sp-say'); let under = 0, narrow = false;
+  if (say) new ResizeObserver(() => size()).observe(say);
+  const size = () => { W = stage.clientWidth; if (say) { narrow = W < 1000; under = narrow ? say.offsetTop + say.offsetHeight + 28 + Math.min(W, 720) * .4 : 0; stage.style.height = under ? Math.round(under + Math.min(W, 720) * .4 + 64) + 'px' : ''; } H = stage.clientHeight; fit(); read(); };
   // While it moves: enough pixels to stay smooth. As soon as it rests: every line drawn at full sharpness.
   const fit = () => { const px = devicePixelRatio || 1, top = (n) => Math.sqrt(n / (W * H));
     D = rest ? Math.min(Math.max(px * 2, 2), Math.max(px, 3), top(1e7)) : Math.max(.75, Math.min(Math.max(px, 1.25), 2, top(2.4e6)) * Q);
     const w = W * D | 0, h = H * D | 0; if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); } };
-  const read = () => { const r = root.getBoundingClientRect(); const g = cl(-r.top / (r.height - H)); if (g === goal && (r.bottom < 0 || r.top > H)) return; goal = g; ask(); };
+  const read = () => { if (brief) return ask(); const r = root.getBoundingClientRect(); const g = cl(-r.top / (r.height - H)); if (g === goal && (r.bottom < 0 || r.top > H)) return; goal = g; ask(); };
   const ask = () => { clearTimeout(idle); if (!raf) raf = requestAnimationFrame(tick); };
   function tick(now) { raf = 0; const gap = now - last, dt = Math.min(50, gap || 16);
     // A slow graphics card gets fewer pixels; the hitch while the pictures load does not count.
     if (performance.now() > calm && gap < 400 && gap > 30) { if (++slow > 9 && D > .75) { slow = 0; Q *= .75; fit(); } } else slow = 0;
     last = now; const k = 1 - Math.exp(-dt / 90);
-    p += (goal - p) * k; spin += (spinGoal - spin) * k; if (Math.abs(goal - p) < 2e-4) p = goal; if (Math.abs(spinGoal - spin) < 5e-4) spin = spinGoal;
+    if (brief) { if (play) p = goal = Math.min(1, p + Math.min(gap, 100) / LONG); } else p += (goal - p) * k; spin += (spinGoal - spin) * k; if (Math.abs(goal - p) < 2e-4) p = goal; if (Math.abs(spinGoal - spin) < 5e-4) spin = spinGoal;
     if (rest) { rest = false; fit(); }
-    draw(); if (p !== goal || spin !== spinGoal) ask(); else idle = setTimeout(() => { rest = true; fit(); draw(); }, 120); }
-  function draw() { const ph = W < 810;
+    draw(); if (p !== goal || (play && p < 1) || spin !== spinGoal) ask(); else idle = setTimeout(() => { rest = true; fit(); draw(); }, 120); }
+  function draw() { const ph = brief ? narrow : W < 810, K = ph && brief ? Math.min(W, 720) : W;
     const sweep = ss(.13, .38, p), up = ss(.46, .68, p), dark = ss(.70, .82, p), lamp = ss(.72, .88, p), turn = ss(.46, 1, p);
     const line = p < .125 ? 0 : mix(-.004, 1.004, sweep);
     // Flat: the whole sheet. Phones move in close and follow the gold line. Standing: the house alone.
-    const near = ph ? ss(.06, .14, p) * (1 - ss(.38, .46, p)) : 0, flatW = ph ? mix(W * 1.02, W * 2.5, near) : Math.min(W * .70, (H - 84) / HW * 1.0);
-    const houseW = ph ? W * .9 : Math.min(W * .68, H * 1.12), F = mix(flatW, houseW, up);
+    const near = ph && !brief ? ss(.06, .14, p) * (1 - ss(.38, .46, p)) : 0, flatW = ph ? mix(K * 1.02, W * 2.5, near) : Math.min(W * .70, (H - 84) / HW * 1.0);
+    const houseW = ph ? K * .9 : Math.min(W * .68, H * 1.12), F = mix(flatW, houseW, up);
     const mx = mix(ph ? mix(.5, mix(.2, .8, sweep), near) : .5, CX, up), my = mix(ph ? mix(HW / 2, .345, near) : HW / 2, CY, up);
-    const sx = mix(ph ? W / 2 : W - flatW / 2 - 16, ph ? W / 2 : W * .65, up), sy = mix(ph ? mix(H * .62, H * .64, near) : H / 2 + 14, ph ? H * .66 : H * .5, up);
+    const low = ph && brief ? under : 0, sx = mix(ph ? W / 2 : W - flatW / 2 - 16, ph ? W / 2 : W * .65, up), sy = mix(low || (ph ? mix(H * .62, H * .64, near) : H / 2 + 14), low || (ph ? H * .66 : H * .5), up);
     gl.uniform4f(U.cam, mix(0, ph ? -.95 : -.62, turn) + spin, mix(0, ph ? .78 : .88, up), 2.4, 0);
     gl.uniform4f(U.view, 2 * F / W, 2 * F / H, 2 * sx / W - 1, 1 - 2 * sy / H); gl.uniform2f(U.mid, mx, my);
     gl.uniform1f(U.h, .078 * up); gl.uniform1f(U.line, line); gl.uniform1f(U.night, dark); gl.uniform1f(U.lamp, lamp); gl.uniform1f(U.rise, ss(.44, .52, p));
@@ -116,8 +124,8 @@
     gl.enable(2929); gl.disable(3042); gl.depthMask(true); gl.clear(16640);
     if (up > .002) { gl.drawArrays(4, floorN, solidN - floorN); } gl.drawArrays(4, 0, floorN);
     if (up > .002) { gl.enable(3042); gl.blendFunc(770, 771); gl.depthMask(false); gl.drawArrays(4, solidN, N - solidN); }
-    const on = p < .11 ? 0 : p < .44 ? 1 : p < .72 ? 2 : p < .80 ? -1 : 3; const key = on + (p > .86 ? 't' : ''); if (key !== was) { was = key; steps.forEach((s, i) => s.classList.toggle('on', i === on)); root.classList.toggle('can-turn', p > .86); } }
-  addEventListener('scroll', read, { passive: true }); addEventListener('resize', size);
+    const on = p < .11 ? 0 : p < .44 ? 1 : p < .72 ? 2 : p < .80 ? -1 : 3; const key = on + (p > .86 ? 't' : ''); if (key !== was) { was = key; steps.forEach((s, i) => s.classList.toggle('on', i === on)); root.classList.toggle('now', p >= .8); root.classList.toggle('can-turn', p > .86); } }
+  if (!brief) addEventListener('scroll', read, { passive: true }); addEventListener('resize', size);
   let x0 = null; cv.addEventListener('pointerdown', (e) => { if (p > .86) { x0 = e.clientX - spinGoal * 260; cv.setPointerCapture(e.pointerId); } });
   cv.addEventListener('pointermove', (e) => { if (x0 !== null) { spinGoal = (e.clientX - x0) / 260; ask(); } });
   for (const n of ['pointerup', 'pointercancel']) cv.addEventListener(n, () => { x0 = null; });

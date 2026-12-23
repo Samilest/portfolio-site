@@ -41,7 +41,7 @@
 @media (max-width: 809.98px) { .home .works { padding-bottom: 90px; } .sp:not(.live) .sp-stage { grid-template-columns: 1fr; padding: 80px 20px; } .sp:not(.live) h2 { font-size: 50px; } .sp.live { height: 400vh; } }
 
 /* ---------- Story page ---------- */
-.story { overflow: hidden; }
+.story { overflow-x: clip; }
 .st { padding: 130px 20px; font-family: var(--body); }
 .st-in { max-width: 1880px; margin: 0 auto; }
 .st h1, .st h2, .st h3 { margin: 0; font-family: var(--display); font-weight: 500; text-transform: none; text-wrap: balance; }
@@ -86,3 +86,28 @@
 .st-flip { margin-top: 120px; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 .st-shot figcaption { padding-right: 40px; }
 @media (max-width: 1100px) { .st-flip { grid-template-columns: 1fr; margin-top: 90px; } .st-flip .st-3d { order: 2; } }
+
+/* ---------- Home page: one screen, plays by itself. The full scroll scene lives on the story page ---------- */
+.sp.sp-brief { height: auto; }
+.sp.sp-brief .sp-stage { position: relative; height: clamp(620px, 100svh, max(860px, 50vw)); }
+.sp.sp-brief .sp-stage::before { display: none; }
+.sp-say { position: absolute; z-index: 2; left: 20px; bottom: 56px; width: 385px; color: #1d1b17; transition: color .6s; }
+.sp-say h2 { display: grid; margin: 0; font-family: var(--display); font-weight: 500; font-size: 57px; line-height: .98; letter-spacing: -.055em; text-transform: none; }
+.sp-say h2 span { grid-area: 1 / 1; align-self: end; transition: opacity .5s, transform .6s var(--ease, ease); }
+.sp-say h2 span + span { opacity: 0; transform: translateY(14px); }
+.sp-say p { text-wrap: pretty; margin: 22px 0 0; font-size: 18px; line-height: 1.5; letter-spacing: -.01em; }
+.sp-say .sp-go a + a { background: #1d1b17; color: #fff; transition: background-color .6s, color .3s; }
+.now .sp-say { color: #fff; } .now .sp-say h2 span { opacity: 0; transform: translateY(-14px); } .now .sp-say h2 span + span { opacity: 1; transform: none; }
+.now .sp-say .sp-go a + a { background: rgba(255, 255, 255, .14); } .sp-say .sp-go a:hover, .now .sp-say .sp-go a:hover { background: #fff; color: #1d1b17; }
+.sp-brief:not(.live) .sp-stage { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); align-items: center; height: auto; }
+.sp-brief:not(.live) .sp-say { position: static; width: auto; } .sp-brief:not(.live) .sp-poster { grid-column: auto; }
+.sp-brief:not(.live) .sp-say h2 span { grid-area: auto; opacity: 1; transform: none; }
+@media (max-width: 1100px) and (min-width: 1000px) { .sp-say { width: 300px; } .sp-say h2 { font-size: 42px; } .sp-say .sp-go a { padding: 15px 16px; font-size: 16px; } }
+@media (max-width: 999.98px) {
+  .sp.sp-brief .sp-stage { height: 800px; }
+  .sp-say { left: 20px; right: 20px; top: 56px; bottom: auto; width: auto; } .sp-say h2 { font-size: 48px; } .live .sp-say p { max-width: 560px; } .sp-brief .sp-go a { flex: 1; max-width: 270px; padding: 16px 12px; text-align: center; font-size: 16px; white-space: nowrap; } .sp-brief .sp-hint { left: 20px; right: 20px; bottom: 22px; text-align: center; } .sp-say h2 span { align-self: start; } .sp-say p { margin-top: 16px; font-size: 17px; }
+  .sp-brief:not(.live) .sp-stage { grid-template-columns: minmax(0, 1fr); height: auto; }
+}
+/* On the story page the scene follows the title on the same paper. */
+.st-hero { padding-bottom: 30px; }
+.sp-brief:not(.live) .sp-say h2 { font-size: clamp(44px, 4vw, 57px); }

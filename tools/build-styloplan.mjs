@@ -1,18 +1,34 @@
-// StyloPlan: the scroll section on the home page and its story page (/styloplan/).
+// StyloPlan: the short section on the home page and the story page (/styloplan/).
 import { site, esc, header, contact, footer, page } from './lib.mjs';
 
 const APP = 'https://styloplan.com';
 const pic = (root, name, wide, w, h, alt, sizes) => `<img src="${root}assets/img/${name}-${wide / 2}.webp" srcset="${root}assets/img/${name}-${wide / 2}.webp ${wide / 2}w, ${root}assets/img/${name}-${wide}.webp ${wide}w" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
 const HOUSE = 'The same floor plan as a 3D house: walls, windows, doors and garage';
 
-export const styloplanSection = (root) => `<section class="sp" id="styloplan" aria-label="StyloPlan, my own product">
+const CANVAS = '<canvas role="img" aria-label="An architect’s floor plan turns into a branded picture, then its walls rise into a 3D house with lit windows"></canvas>';
+const poster = (root) => `<div class="sp-poster">${pic(root, 'sp-still-day', 2560, 2560, 1382, HOUSE, '(max-width: 809px) 100vw, 1360px')}</div>`;
+
+// Home page: one screen that plays by itself.
+export const styloplanSection = (root) => `<section class="sp sp-brief" id="styloplan" aria-label="StyloPlan, my own product">
   <div class="sp-stage">
-    <canvas role="img" aria-label="An architect’s floor plan turns into a branded picture, then its walls rise into a 3D house with lit windows"></canvas>
+    ${CANVAS}
+    <div class="sp-say"><h2><span>Can you picture living here?</span> <span>Now you can.</span></h2>
+      <p>StyloPlan turns an architect’s drawing into a picture buyers can read, then into a 3D home. It is my own product: I designed it and built it with AI.</p>
+      <div class="sp-go"><a href="${root}styloplan/">See how I built it →</a><a href="${APP}" target="_blank" rel="noopener">Open StyloPlan ↗</a></div></div>
+    ${poster(root)}
+    <p class="sp-hint" aria-hidden="true">Drag to turn the house</p>
+  </div>
+</section>`;
+
+// Story page: the whole change, played by scrolling.
+const sceneSection = (root) => `<section class="sp" aria-label="From drawing to 3D home">
+  <div class="sp-stage">
+    ${CANVAS}
     <div class="sp-step top on"><h2>Can you picture living here?</h2><p>Many new homes are sold from a drawing like this one. It is correct, and hard to read.</p></div>
-    <div class="sp-poster">${pic(root, 'sp-still-day', 2560, 2560, 1382, HOUSE, '(max-width: 809px) 100vw, 1360px')}</div>
+    ${poster(root)}
     <div class="sp-step"><h3>Same plan, made to be read.</h3><p>AI reads the drawing. A person checks every room and every size. Then code draws it in the builder’s own brand.</p></div>
     <div class="sp-step"><h3>Then the walls go up.</h3><p>The same drawing becomes a 3D home that buyers can explore on their phone.</p></div>
-    <div class="sp-step last"><h3>Now you can.</h3><p>This is StyloPlan, my own product. I designed it, then built it with AI: the name, the brand, the website and the app. Four months from the first line of code to today.</p><div class="sp-go"><a href="${root}styloplan/">See how I built it →</a><a href="${APP}" target="_blank" rel="noopener">Open StyloPlan ↗</a></div></div>
+    <div class="sp-step last"><h3>Now you can.</h3><p>One drawing, made into something a buyer can feel. Below is how I got there.</p><div class="sp-go"><a href="${APP}" target="_blank" rel="noopener">Open StyloPlan ↗</a></div></div>
     <p class="sp-hint" aria-hidden="true">Drag to turn the house</p>
   </div>
 </section>`;
@@ -32,8 +48,9 @@ export function buildStyloplan(intro) {
         <div><dt>See it</dt><dd><a href="${APP}" target="_blank" rel="noopener">styloplan.com ↗</a></dd></div>
       </dl>
     </div>
-    ${pic(root, 'sp-still-day', 2560, 2560, 1382, HOUSE, '(max-width: 809px) 100vw, 1280px').replace('<img ', '<img class="st-house" ').replace('loading="lazy"', 'fetchpriority="high"')}
   </div></section>
+
+  ${sceneSection(root)}
 
   <section class="st st-ink"><div class="st-in st-split">
     <div><h2>AI draws beautifully. It also makes things up.</h2>
@@ -84,5 +101,5 @@ export function buildStyloplan(intro) {
   ${contact(root, intro)}
 </main>
 ${footer(root)}`;
-  return page({ root, title: 'StyloPlan: how I designed and built an AI product - SAMAN NOORAIE', description: 'How I took StyloPlan from an idea to a working AI product: the problem, the brand, the app and the 3D view.', og: 'assets/img/og-styloplan.jpg', canonical: '/styloplan/', body, cls: 'styloplan', css: ['styloplan.css'] });
+  return page({ root, title: 'StyloPlan: how I designed and built an AI product - SAMAN NOORAIE', description: 'How I took StyloPlan from an idea to a working AI product: the problem, the brand, the app and the 3D view.', og: 'assets/img/og-styloplan.jpg', canonical: '/styloplan/', body, cls: 'styloplan', css: ['styloplan.css'], js: ['styloplan.js'] });
 }
