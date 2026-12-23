@@ -9,7 +9,7 @@ export const styloplanSection = (root) => `<section class="sp" id="styloplan" ar
   <div class="sp-stage">
     <canvas role="img" aria-label="An architect’s floor plan turns into a branded picture, then its walls rise into a 3D house with lit windows"></canvas>
     <div class="sp-step top on"><h2>Can you picture living here?</h2><p>Many new homes are sold from a drawing like this one. It is correct, and hard to read.</p></div>
-    <div class="sp-poster">${pic(root, 'sp-still-day', 2000, 2000, 1080, HOUSE, '(max-width: 809px) 100vw, 1360px')}</div>
+    <div class="sp-poster">${pic(root, 'sp-still-day', 2560, 2560, 1382, HOUSE, '(max-width: 809px) 100vw, 1360px')}</div>
     <div class="sp-step"><h3>Same plan, made to be read.</h3><p>AI reads the drawing. A person checks every room and every size. Then code draws it in the builder’s own brand.</p></div>
     <div class="sp-step"><h3>Then the walls go up.</h3><p>The same drawing becomes a 3D home that buyers can explore on their phone.</p></div>
     <div class="sp-step last"><h3>Now you can.</h3><p>This is StyloPlan, my own product. I designed it, then built it with AI: the name, the brand, the website and the app. Four months from the first line of code to today.</p><div class="sp-go"><a href="${root}styloplan/">See how I built it →</a><a href="${APP}" target="_blank" rel="noopener">Open StyloPlan ↗</a></div></div>
@@ -32,7 +32,7 @@ export function buildStyloplan(intro) {
         <div><dt>See it</dt><dd><a href="${APP}" target="_blank" rel="noopener">styloplan.com ↗</a></dd></div>
       </dl>
     </div>
-    ${pic(root, 'sp-still-day', 2000, 2000, 1080, HOUSE, '(max-width: 809px) 100vw, 1280px').replace('<img ', '<img class="st-house" ').replace('loading="lazy"', 'fetchpriority="high"')}
+    ${pic(root, 'sp-still-day', 2560, 2560, 1382, HOUSE, '(max-width: 809px) 100vw, 1280px').replace('<img ', '<img class="st-house" ').replace('loading="lazy"', 'fetchpriority="high"')}
   </div></section>
 
   <section class="st st-ink"><div class="st-in st-split">
