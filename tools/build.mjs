@@ -4,6 +4,7 @@
 // works/<slug>/case-study/index.html (from content/works/<slug>.json).
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { site, esc, img, video, button, roll, header, contact, footer, page } from './lib.mjs';
+import { styloplanSection, buildStyloplan } from './build-styloplan.mjs';
 
 const home = JSON.parse(readFileSync('content/home.json'));
 const works = JSON.parse(readFileSync('content/works.json'));
@@ -99,6 +100,8 @@ function buildHome() {
     </div>
   </section>
 
+  ${styloplanSection(root)}
+
   ${offer(root)}
 
   <section class="reviews">
@@ -144,7 +147,7 @@ function buildHome() {
   ${contact(root, h.contactIntro)}
 </main>
 ${footer(root)}`;
-  return page({ root, title: site.title, description: site.description, og: site.og, canonical: '/', body, cls: 'home' });
+  return page({ root, title: site.title, description: site.description, og: site.og, canonical: '/', body, cls: 'home', css: ['styloplan.css'], js: ['styloplan.js'] });
 }
 
 function buildMore() {
@@ -183,6 +186,7 @@ function write(path, html) {
 
 write('index.html', buildHome());
 write('more/index.html', buildMore());
+write('styloplan/index.html', buildStyloplan(home.contactIntro));
 if (existsSync('tools/build-works.mjs')) await import('./build-works.mjs');
 
 // 404 page: GitHub Pages serves it at any depth, so it links from the site root.
@@ -200,7 +204,7 @@ ${footer(root)}`;
 
 // sitemap.xml and robots.txt, same pages as the Framer sitemap.
 {
-  const urls = ['/', '/more/', ...works.map((w) => `/works/${w.slug}`)];
+  const urls = ['/', '/styloplan/', '/more/', ...works.map((w) => `/works/${w.slug}`)];
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${site.url}${u.replace(/\(/g, '%28').replace(/\)/g, '%29')}</loc></url>`).join('\n')}\n</urlset>\n`);
   write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /v2/\n\nSitemap: ${site.url}/sitemap.xml\n`);
 }
