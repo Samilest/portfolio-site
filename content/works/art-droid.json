@@ -3,7 +3,7 @@
  "project": {
   "title": "Art Droid",
   "label": "Description",
-  "description": "<p>Art-Droid is a mobile app redesign that reimagines the user experience of WikiArt.org, the visual art encyclopedia.\n\nCreated in Figma, the project focused on modernizing the outdated interface and creating a more immersive environment for exploring paintings and artist information. The previous design lacked a clear visual hierarchy and cohesive layout, making navigation feel cluttered and visually tiring.\n\nThe redesign introduced a refreshed visual identity with updated typography, color palette, responsive layouts, and reusable UI components. A dark interface was intentionally chosen to place greater emphasis on the artworks and create a more focused browsing experience.\n\nAlthough the project was not fully implemented due to budget and development constraints, the redesign introduced a more immersive and visually focused direction for the platform.</p>",
+  "description": "<p>A redesign of the WikiArt app, the visual art encyclopedia. The old app was cluttered, and it was hard to see what mattered.\n\nI gave it new type, colours, layouts and reusable components in Figma. The interface is dark so the paintings stand out.\n\nIt was never fully built, because of budget and development limits.</p>",
   "links": [
    {
     "label": "Case Study",
@@ -121,7 +121,7 @@
  "caseStudy": {
   "title": "Art Droid",
   "label": "Description",
-  "description": "<p>Art-Droid is a mobile app that reimagines the user experience of Wikiart.org, the visual art encyclopedia. This self-initiated project focused on rebranding and redesigning the interface for a modern, minimal, and stylish aesthetic. The primary goal was to create an immersive experience that prioritizes and showcases the beauty of the artworks themselves.</p>",
+  "description": "<p>I started this project myself. The goal was simple: let people look at the art, and keep the interface out of the way.</p>",
   "links": [
    {
     "label": "On Behance",

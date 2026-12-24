@@ -939,3 +939,12 @@ body, .body, .small, .work-cat, .review figcaption, .chip { letter-spacing: -0.0
   .nav-logo img { width: 48px; height: 20px; }
   .nav-links a { padding: 4px 3px; }
 }
+
+/* The whole pack and the whole review open their link, not only the words. */
+.pack, .review { position: relative; }
+.pack-go::after, .review-go::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.review .review-co { position: relative; z-index: 2; }
+.pack-go:active { transform: none; }
+@media (hover: hover) { .pack:hover .pack-go { background: #fff; color: #000; } .review:has(.review-go):hover .review-go { color: var(--red); border-color: var(--red); } .review:hover .review-go span { transform: translateX(4px); } }
+.review .review-go { position: static; } .review-go::before { content: none; }
+@media (min-width: 810px) { .wp-left .wp-desc { margin-top: 0; padding-top: 0; } .wp-info > div:first-child { padding-top: 0; } }

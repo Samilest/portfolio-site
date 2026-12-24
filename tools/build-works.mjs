@@ -79,11 +79,10 @@ function render(w, data, index) {
     <h1 class="wp-title">${esc(w.title)}</h1>
     <div class="wp-intro">
       <div class="wp-left">
-        <p class="wp-label">${esc(d.label || 'Description')}</p>
         <div class="body wp-desc">${dropPointer(d.description)}</div>
         ${links.length ? `<div class="wp-links">${links.map((l) => smallBtn(l.label, l.href)).join('')}</div>` : ''}
       </div>
-      <dl class="wp-info">${d.info.filter(([k]) => k !== 'Credits').map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+      <dl class="wp-info">${d.info.filter(([k, v]) => k !== 'Credits' && !(k === 'Client' && w.title.toLowerCase().startsWith(v.toLowerCase()))).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
     </div>
     <div class="gallery">${rows(d.gallery).map((row) => {
       const pair = row.length > 1;
@@ -96,7 +95,7 @@ function render(w, data, index) {
   </section>
   ${hasCase ? `<section class="wp-case" id="case-study" aria-labelledby="cs-h">
     <h2 class="h2" id="cs-h">Case Study</h2>
-    <div class="body wp-case-text">${cs.description}</div>
+    ${cs.description ? `<div class="body wp-case-text">${cs.description}</div>` : ''}
     ${cs.links.filter((l) => l.href && !/case study/i.test(l.label) && local(l.href, root).replace(/\/$/, '') !== self).length ? `<div class="wp-links">${cs.links.filter((l) => l.href && !/case study/i.test(l.label) && local(l.href, root).replace(/\/$/, '') !== self).map((l) => smallBtn(l.label, local(l.href, root))).join('')}</div>` : ''}
     ${cs.gallery.length ? `<div class="gallery gallery-2">${cs.gallery.map((g, i) => media(root, g, '(max-width: 809px) 100vw, 50vw', { narrow: false, alt: `${w.title} case study, page ${i + 1} of ${cs.gallery.length}` })).join('\n      ')}</div>` : ''}
   </section>` : ''}

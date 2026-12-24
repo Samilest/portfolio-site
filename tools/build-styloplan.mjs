@@ -86,7 +86,7 @@ const caseStudy = (root) => `<section class="st st-paper st-case" id="case-study
     <ol class="cs-set">${STEPS.map(([h, p, me, ai], i) => `
       <li class="cs-sheet cs-${i + 1}" style="--n:${i}"><div class="cs-text"><span class="cs-no" aria-hidden="true">${i + 1}</span><div><h3>${h}</h3><p>${p}</p></div></div>
       <figure class="cs-show">${SHOWS[i](root)}</figure>
-      <dl class="cs-block"><div><dt>Me</dt><dd>${me}</dd></div><div><dt>AI</dt><dd>${ai}</dd></div><div aria-hidden="true"><dt>Sheet</dt><dd>${i + 1} of ${STEPS.length}</dd></div></dl></li>`).join('')}
+      <dl class="cs-block"><div><dt>Me</dt><dd>${me}</dd></div><div><dt>AI</dt><dd>${ai}</dd></div></dl></li>`).join('')}
     </ol>
     <p class="st-learned">What I learned: AI made the building fast. Knowing what to build, and when to say no, was still the work.</p>
   </div></section>`;
@@ -104,7 +104,6 @@ export function buildStyloplan(intro) {
         <div><dt>My part</dt><dd>Everything: idea, name, brand, app design, website</dd></div>
         <div><dt>Code</dt><dd>Written with AI, directed and tested by me</dd></div>
         <div><dt>Time</dt><dd>Four months from the first line of code to opening day</dd></div>
-        <div><dt>See it</dt><dd><a href="${APP}" target="_blank" rel="noopener">styloplan.com ↗</a></dd></div>
       </dl>
     </div>
   </div></section>

@@ -34,7 +34,7 @@ const SHOWS = [
           <div class="a-chat"><p class="a-q"><span>Something cool, for a rainy night</span></p><p class="a-wait"><i></i><i></i><i></i></p><p class="a-a"><em>Noctelle AI</em><b>Midnight</b><span>Iris, cold air and musk.</span></p></div>`,
 ];
 const offer = (root) => `<section class="offer" id="websites">
-    <div class="offer-head"><h2 class="h2">Three packs,<br>one designer</h2><p class="offer-intro">Brand, website and AI, made together.<br>Choose how far you want to go.</p></div>
+    <div class="offer-head"><h2 class="h2">Three packs,<br>one designer</h2><p class="offer-intro">Each pack includes the one before it.</p></div>
     <div class="packs">${PACKS.map(([t, who, list], i) => `
       <article class="pack pack-${i + 1}">
         <div class="pack-show" aria-hidden="true">

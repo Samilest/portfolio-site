@@ -3,7 +3,7 @@
  "project": {
   "title": "G&A ROBOT (Mobile App)",
   "label": "Description",
-  "description": "<p>G&amp;A ROBOT is a Vancouver, BC–based Canadian company redefining the food service industry through smart robotic vending technology. It makes freshly prepared, affordable meals and beverages accessible anywhere. \n\nThis mobile app was designed in Figma in close collaboration with the development team, as part of a broader digital transformation for the company. The app created a smoother and more accessible ordering experience for customers across multiple locations.\n\nTo read the case study on my design process, please click below.</p>",
+  "description": "<p>The app for ordering from G&amp;A ROBOT’s vending machines in Vancouver. I designed it in Figma, together with the development team.</p>",
   "links": [
    {
     "label": "Case Study",
@@ -101,7 +101,7 @@
  "caseStudy": {
   "title": "G&A ROBOT (Mobile App)",
   "label": "Description",
-  "description": "<p>This mobile app was designed in Figma in close collaboration with the development team, as part of a broader digital transformation for the company.\n\nThe goal was to create a seamless experience for customers to browse and order drinks and snacks, which could then be picked up through vending machines installed at different locations. The app also allows users to contact the company directly and share feedback.\n\nThe design was built on an existing brand identity that I previously developed for the company, ensuring consistency across typography, color system, layout, components, and interaction patterns. The final product was implemented for both iOS and Android platforms.\n\nOne of the key challenges was optimizing the interface for consistent performance across different mobile devices while maintaining visual clarity and usability. In addition, product imagery needed to be highly engaging, which was achieved through a combination of photography direction and AI-assisted visual generation.</p>",
+  "description": "<p>People browse drinks and snacks, order in the app, and pick up from a machine nearby. They can also contact the company and send feedback.\n\nI had already designed the brand, so the app uses the same type, colours and components.\n\nIt had to stay clear and fast on many different phones. The food also had to look good, so I mixed directed photography with pictures made with AI.\n\nThe app was built for iOS and Android.</p>",
   "links": [
    {
     "label": "On Behance",
